@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Musonda Kabwe — Clearly African | ICI Call for Tenders (Dec 2026)</title>
+
+  <!-- Google Fonts: Jaro, Ojuju, Inter, DM Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Jaro&family=Ojuju:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FFFFFF',
+            plate: '#F7F6F3',
+            ink: '#111111',
+            secondary: '#555555',
+            muted: '#767676',
+            hairline: '#E2E0DB',
+          },
+          fontFamily: {
+            jaro: ['Jaro', 'Inter', 'sans-serif'],
+            ojuju: ['Ojuju', 'Georgia', 'serif'],
+            sans: ['Inter', 'Helvetica', 'Arial', 'sans-serif'],
+            mono: ['"DM Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Gallery-white flat editorial architecture: zero shadows, zero rounded corners */
+    *,
+    *::before,
+    *::after {
+      border-radius: 0px !important;
+      box-shadow: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #FFFFFF;
+      color: #111111;
+    }
+
+    body {
+      font-family: 'Inter', Helvetica, Arial, sans-serif;
+      background-color: #FFFFFF;
+      color: #111111;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Hide scrollbar on horizontal mobile navigation while preserving touch scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Ensure long archive URLs wrap cleanly on mobile without horizontal overflow */
+    .safe-wrap {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* Format-adaptive stage that adjusts aspect-ratio dynamically to active media */
+    .adaptive-stage {
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: aspect-ratio 0.25s ease, max-width 0.25s ease;
+    }
+
+    .adaptive-media {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+    }
+
+    /* Print & PDF export styles for Full Dossier, Technical Only, or Financial Only */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        font-size: 10pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-before {
+        break-before: page;
+        page-break-before: always;
+      }
+      article,
+      section,
+      table,
+      aside {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+
+    body.print-technical-only main section:not(#section-technical) {
+      display: none !important;
+    }
+    body.print-technical-only #section-technical {
+      display: block !important;
+    }
+
+    body.print-financial-only main section:not(#section-financial) {
+      display: none !important;
+    }
+    body.print-financial-only #section-financial {
+      display: block !important;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink min-h-screen flex flex-col selection:bg-ink selection:text-canvas">
+
+  <!-- Minimal Flat Status Notification (replaces browser alert) -->
+  <div id="toast" role="status" aria-live="polite"
+       class="fixed bottom-6 right-6 z-50 transform translate-y-16 opacity-0 transition-all duration-200 pointer-events-none no-print">
+    <div class="bg-ink text-canvas px-4 py-2.5 border border-ink font-mono text-xs tracking-wide">
+      <span id="toast-text">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Minimalist Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-canvas/95 backdrop-blur-sm border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="py-4 sm:py-5 flex flex-col lg:flex-row lg:items-baseline lg:justify-between gap-4">
+
+        <!-- Wordmark: Jaro for Musonda Kabwe + Clearly African subtitle -->
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <a href="#section-overview"
+             style="font-family: 'Jaro', sans-serif;"
+             class="font-jaro font-normal text-3xl sm:text-[34px] tracking-tight text-ink leading-none">
+            Musonda Kabwe
+          </a>
+          <span class="font-ojuju font-medium text-base sm:text-lg text-secondary">
+            Clearly African
+          </span>
+        </div>
+
+        <!-- Underline Navigation Links + Print/PDF Controls -->
+        <nav aria-label="Primary Tender Navigation" class="flex items-center gap-5 sm:gap-6 overflow-x-auto no-scrollbar no-print">
+          <a href="#section-overview" data-nav-link="section-overview"
+             class="nav-link pb-1 font-mono text-xs uppercase tracking-[0.08em] font-medium text-ink border-b border-ink whitespace-nowrap transition-colors">
+            01 Overview &amp; Cover
+          </a>
+          <a href="#section-work" data-nav-link="section-work"
+             class="nav-link pb-1 font-mono text-xs uppercase tracking-[0.08em] text-secondary hover:text-ink border-b border-transparent whitespace-nowrap transition-colors">
+            02 Work Examples
+          </a>
+          <a href="#section-technical" data-nav-link="section-technical"
+             class="nav-link pb-1 font-mono text-xs uppercase tracking-[0.08em] text-secondary hover:text-ink border-b border-transparent whitespace-nowrap transition-colors">
+            03 Technical Proposal
+          </a>
+          <a href="#section-financial" data-nav-link="section-financial"
+             class="nav-link pb-1 font-mono text-xs uppercase tracking-[0.08em] text-secondary hover:text-ink border-b border-transparent whitespace-nowrap transition-colors">
+            04 Financial Proposal
+          </a>
+          <button type="button" onclick="printDossier('all')"
+                  class="pb-1 font-mono text-xs uppercase tracking-[0.08em] text-secondary hover:text-ink border-b border-transparent whitespace-nowrap cursor-pointer transition-colors">
+            Print / PDF
+          </button>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Gallery Canvas -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-20">
+
+    <!-- ===================================================================== -->
+    <!-- HERO HEADER                                                           -->
+    <!-- ===================================================================== -->
+    <section id="hero" class="border-b border-hairline pb-12">
+      <div class="max-w-3xl space-y-4">
+        <p class="font-mono text-xs uppercase tracking-[0.12em] text-muted">
+          International Cocoa Initiative (ICI) &bull; Call for Tenders Response (December 2026)
+        </p>
+        <h1 style="font-family: 'Jaro', sans-serif;"
+            class="font-jaro font-normal text-5xl sm:text-6xl text-ink leading-none tracking-tight">
+          Musonda Kabwe
+        </h1>
+        <p class="font-ojuju font-bold text-2xl sm:text-3xl text-ink leading-snug">
+          Illustration Services for Awareness-Raising and Training Materials
+        </p>
+        <p class="font-sans text-sm sm:text-base text-secondary leading-relaxed">
+          Tender submission prepared for ICI's regional teams in Côte d'Ivoire, Ghana, and Cameroon in coordination with the ICI Secretariat in Switzerland, under a 12-month renewable framework agreement commencing with the child labour awareness flipbook from February 2027 onward.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 01 — OVERVIEW & SUBMISSION COVER NOTE                         -->
+    <!-- ===================================================================== -->
+    <section id="section-overview" class="space-y-10 border-b border-hairline pb-16">
+      <div class="border-b border-ink pb-3 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.12em] text-muted">01 / Overview &amp; Cover</p>
+          <h2 class="font-ojuju font-bold text-3xl text-ink mt-1">Official Tender Metadata &amp; Submission Cover Note</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button type="button"
+                  onclick="copyString('Musonda Kabwe_Illustrations for awareness-raising materials', 'Subject line copied')"
+                  class="px-3.5 py-2 bg-canvas border border-hairline hover:border-ink font-mono text-xs uppercase tracking-wider text-ink transition-colors cursor-pointer">
+            Copy Subject Line
+          </button>
+          <button type="button" onclick="copyCoverNote()"
+                  class="px-4 py-2 bg-ink text-canvas hover:bg-secondary font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer">
+            Copy Email Text
+          </button>
+        </div>
+      </div>
+
+      <!-- Official ICI Tender Metadata Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-hairline">
+        <div class="p-4 sm:p-5 border-r border-b border-hairline bg-plate">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Reference</div>
+          <div class="font-sans text-sm font-medium text-ink mt-1">
+            Illustration services for awareness-raising and training materials (Dec 2026)
+          </div>
+        </div>
+        <div class="p-4 sm:p-5 border-r border-b border-hairline bg-canvas">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Submission Deadline</div>
+          <div class="font-mono text-sm font-medium text-ink mt-1">14 January 2027</div>
+        </div>
+        <div class="p-4 sm:p-5 border-r border-b border-hairline bg-plate">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Submission Email</div>
+          <div class="font-mono text-sm text-ink mt-1 safe-wrap">
+            <a href="mailto:hr@cocoainitiative.org" class="underline underline-offset-4 hover:text-secondary">hr@cocoainitiative.org</a>
+          </div>
+          <div class="font-mono text-[11px] text-muted mt-1 safe-wrap">
+            Clarifications: a.garcia@cocoainitiative.org &amp; f.auger@cocoainitiative.org
+          </div>
+        </div>
+        <div class="p-4 sm:p-5 border-r border-b border-hairline bg-canvas">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Required Subject Line</div>
+          <div class="font-mono text-xs text-ink mt-1 safe-wrap select-all">
+            Musonda Kabwe_Illustrations for awareness-raising materials
+          </div>
+        </div>
+        <div class="p-4 sm:p-5 border-r border-b border-hairline bg-plate">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Evaluation Split</div>
+          <div class="font-mono text-sm font-medium text-ink mt-1">70 pts Technical / 30 pts Financial</div>
+        </div>
+        <div class="p-4 sm:p-5 border-r border-b border-hairline bg-canvas">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Framework Duration</div>
+          <div class="font-sans text-sm font-medium text-ink mt-1">
+            12 months renewable; initial flipbook from Feb 2027
+          </div>
+        </div>
+      </div>
+
+      <!-- Submission Cover Email -->
+      <div class="bg-plate border border-hairline p-6 sm:p-8 space-y-5">
+        <div class="font-mono text-xs text-muted border-b border-hairline pb-4 space-y-1">
+          <div><span class="text-ink">To:</span> hr@cocoainitiative.org</div>
+          <div><span class="text-ink">Subject:</span> Musonda Kabwe_Illustrations for awareness-raising materials</div>
+          <div><span class="text-ink">Attachments:</span> 1) Technical Proposal PDF &bull; 2) Financial Proposal PDF &bull; 3) Curated Educational Illustration Portfolio PDF</div>
+        </div>
+
+        <div id="cover-email-body" class="space-y-4 text-sm sm:text-[15px] text-ink leading-relaxed max-w-4xl">
+          <p>Dear International Cocoa Initiative Selection Committee,</p>
+          <p>
+            Please find attached my separate Technical Proposal, Financial Proposal, and curated illustration portfolio in response to the Call for Tenders: <em>Illustration services for awareness-raising and training materials</em> (December 2026), submitted ahead of the 14 January 2027 deadline.
+          </p>
+          <p>
+            As a Zambian-born, Johannesburg-based independent illustrator and visual artist, I specialise in figurative, narrative, and educational illustration designed for rural and agricultural communities across Africa. Across participatory field research guides, youth education reports, public awareness campaigns, environmental visual systems, and high-volume vector asset libraries, I deliver expressive characters, clean hand-drawn outlines, solid colours, and thoroughly organised editable source files.
+          </p>
+          <p>
+            I welcome the opportunity to collaborate with ICI's teams in Côte d'Ivoire, Ghana, and Cameroon, together with the ICI Secretariat in Switzerland, starting with the child labour awareness flipbook from February 2027 onward.
+          </p>
+          <p>
+            By submitting this tender application, I confirm my agreement to ICI's Personal Data Statement for selection purposes and uphold ICI's zero-tolerance Child Safeguarding policy.
+          </p>
+          <div class="pt-4 border-t border-hairline">
+            <p class="font-mono text-xs uppercase tracking-wider text-muted mb-1">Warm regards,</p>
+            <div style="font-family: 'Jaro', sans-serif;" class="font-jaro font-normal text-2xl text-ink tracking-tight">
+              Musonda Kabwe
+            </div>
+            <div class="font-mono text-xs text-secondary mt-1 safe-wrap">
+              Independent Illustrator &amp; Visual Artist &bull; Johannesburg, South Africa &bull; https://illustrations.musondakabwe.com/about.html
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 02 — CURATED WORK EXAMPLES (FORMAT-ADAPTIVE CAROUSELS)        -->
+    <!-- ===================================================================== -->
+    <section id="section-work" class="space-y-12 border-b border-hairline pb-16">
+      <div class="border-b border-ink pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="max-w-3xl space-y-2">
+          <p class="font-mono text-xs uppercase tracking-[0.12em] text-muted">02 / Curated Portfolio</p>
+          <h2 class="font-ojuju font-bold text-3xl text-ink">Curated Work Examples</h2>
+          <p class="text-sm text-secondary leading-relaxed">
+            Selected works demonstrating figurative character consistency, rural and community storytelling, low-text clarity, and scalable vector production. Carousels adapt automatically to each active image's natural aspect ratio without cropping.
+          </p>
+        </div>
+        <a href="https://illustrations.musondakabwe.com/index.html" target="_blank" rel="noopener noreferrer"
+           class="font-mono text-xs underline underline-offset-4 text-ink hover:text-secondary safe-wrap shrink-0 no-print">
+          https://illustrations.musondakabwe.com/index.html &nearr;
+        </a>
+      </div>
+
+      <!-- PROJECT 01 (FIRST ON LIST): Meals from the Motherland (9 Uploaded JPGs Carousel) -->
+      <article id="project-01-meals"
+               onmouseenter="pauseCarouselAuto('meals')"
+               onmouseleave="resumeCarouselAuto('meals')"
+               ondragover="handleStageDragOver(event)"
+               ondragleave="handleStageDragLeave(event)"
+               ondrop="handleStageDrop(event, 'meals')"
+               class="border border-hairline bg-plate p-5 sm:p-8 space-y-5">
+
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-hairline pb-3">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-muted">
+              01 / Adobe Stock — Taste of Heritage Collection &bull; 375-Illustration Series
+            </span>
+            <h3 class="font-ojuju font-bold text-2xl text-ink mt-1">Meals from the Motherland</h3>
+          </div>
+          <span id="meals-dims" class="font-mono text-xs text-muted shrink-0">Aspect Auto</span>
+        </div>
+
+        <!-- Carousel Navigation & Local JPG Loader -->
+        <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <button type="button" onclick="stepCarousel('meals', -1, true)"
+                    class="px-3 py-1.5 bg-canvas border border-hairline hover:border-ink text-ink cursor-pointer transition-colors">
+              &larr; Prev
+            </button>
+            <button type="button" onclick="stepCarousel('meals', 1, true)"
+                    class="px-3 py-1.5 bg-canvas border border-hairline hover:border-ink text-ink cursor-pointer transition-colors">
+              Next &rarr;
+            </button>
+            <button type="button" id="meals-auto-btn" onclick="toggleCarouselAuto('meals')"
+                    class="px-3 py-1.5 bg-ink text-canvas border border-ink cursor-pointer transition-colors">
+              Auto-Cycle: On
+            </button>
+            <span id="meals-counter" class="px-2 py-1 text-ink font-medium">01 / 09</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <label for="meals-local-input"
+                   class="px-3 py-1.5 bg-canvas border border-ink hover:bg-hairline text-ink cursor-pointer transition-colors">
+              Load Local JPGs
+            </label>
+            <input id="meals-local-input" type="file" accept="image/*" multiple
+                   onchange="handleLocalImagesSelected(event, 'meals')" class="sr-only" />
+            <span class="text-[11px] text-muted">or drag &amp; drop local JPGs onto frame</span>
+          </div>
+        </div>
+
+        <!-- Numbered Selector Buttons (01 - 09) -->
+        <div role="tablist" aria-label="Meals from the Motherland Plates" class="flex flex-wrap items-center gap-1.5 no-print">
+          <button type="button" data-meals-btn="1" onclick="goToCarouselSlide('meals', 1, true)"
+                  class="meals-slide-btn px-2.5 py-1 bg-ink text-canvas border border-ink font-mono text-xs cursor-pointer">01</button>
+          <button type="button" data-meals-btn="2" onclick="goToCarouselSlide('meals', 2, true)"
+                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">02</button>
+          <button type="button" data-meals-btn="3" onclick="goToCarouselSlide('meals', 3, true)"
+                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">03</button>
+          <button type="button" data-meals-btn="4" onclick="goToCarouselSlide('meals', 4, true)"
+                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">04</button>
+          <button type="button" data-meals-btn="5" onclick="goToCarouselSlide('meals', 5, true)"
+                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">05</button>
+          <button type="button" data-meals-btn="6" onclick="goToCarouselSlide('meals', 6, true)"
+                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">06</button>
+          <button type="button" data-meals-btn="7" onclick="goToCarouselSlide('meals', 7, true)"
+                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">07</button>
+          <button type="button" data-meals-btn="8" onclick="goToCarouselSlide('meals', 8, true)"
+                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">08</button>
+          <button type="button" data-meals-btn="9" onclick="goToCarouselSlide('meals', 9, true)"
+                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">09</button>
+        </div>
+
+        <!-- Format-Adaptive Stage Using Direct <img> Elements for the 9 Uploaded Filenames -->
+        <div id="meals-stage" class="adaptive-stage bg-canvas border border-hairline p-2 sm:p-3">
+
+          <!-- Slide 01: 108 .jpg -->
+          <div id="meals-slide-1" data-filename="108 .jpg" class="meals-slide w-full">
+            <img src="108 .jpg"
+                 alt="108 .jpg — Woman carrying a wrapped bundle balanced on her head against a hatched sage-green backdrop."
+                 onload="handleMealsImgLoad(this, 1)"
+                 onerror="handleMealsImgError(this, 1)"
+                 class="adaptive-media" />
+            <div id="meals-fallback-1" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
+              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 01 / 09 &bull; Uploaded Asset</div>
+              <div class="font-mono text-lg font-medium text-ink">108 .jpg</div>
+              <p class="font-sans text-sm text-secondary max-w-md mx-auto">
+                Woman carrying a wrapped bundle balanced on her head against a hatched sage-green backdrop.
+              </p>
+              <p class="font-mono text-xs text-muted pt-2">
+                Click &ldquo;Load Local JPGs&rdquo; above or drag &amp; drop local JPG files onto this frame to display the high-resolution image.
+              </p>
+            </div>
+          </div>
+
+          <!-- Slide 02: 110.jpg -->
+          <div id="meals-slide-2" data-filename="110.jpg" class="meals-slide hidden w-full">
+            <img src="110.jpg"
+                 alt="110.jpg — Two cooks preparing a communal meal, pouring ingredients from a patterned enamel bowl into a large cooking pot while stirring."
+                 onload="handleMealsImgLoad(this, 2)"
+                 onerror="handleMealsImgError(this, 2)"
+                 class="adaptive-media" />
+            <div id="meals-fallback-2" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
+              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 02 / 09 &bull; Uploaded Asset</div>
+              <div class="font-mono text-lg font-medium text-ink">110.jpg</div>
+              <p class="font-sans text-sm text-secondary max-w-md mx-auto">
+                Two cooks preparing a communal meal, pouring ingredients from a patterned enamel bowl into a large cooking pot while stirring.
+              </p>
+              <p class="font-mono text-xs text-muted pt-2">
+                Click &ldquo;Load Local JPGs&rdquo; above or drag &amp; drop local JPG files onto this frame to display the high-resolution image.
+              </p>
+            </div>
+          </div>
+
+          <!-- Slide 03: 122.jpg -->
+          <div id="meals-slide-3" data-filename="122.jpg" class="meals-slide hidden w-full">
+            <img src="122.jpg"
+                 alt="122.jpg — Figure in yellow patterned attire pounding staple food with a long wooden pestle."
+                 onload="handleMealsImgLoad(this, 3)"
+                 onerror="handleMealsImgError(this, 3)"
+                 class="adaptive-media" />
+            <div id="meals-fallback-3" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
+              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 03 / 09 &bull; Uploaded Asset</div>
+              <div class="font-mono text-lg font-medium text-ink">122.jpg</div>
+              <p class="font-sans text-sm text-secondary max-w-md mx-auto">
+                Figure in yellow patterned attire pounding staple food with a long wooden pestle.
+              </p>
+              <p class="font-mono text-xs text-muted pt-2">
+                Click &ldquo;Load Local JPGs&rdquo; above or drag &amp; drop local JPG files onto this frame to display the high-resolution image.
+              </p>
+            </div>
+          </div>
+
+          <!-- Slide 04: 129.jpg -->
+          <div id="meals-slide-4" data-filename="129.jpg" class="meals-slide hidden w-full">
+            <img src="129.jpg"
+                 alt="129.jpg — Community gathering around a long buffet table serving shared dishes in patterned traditional attire."
+                 onload="handleMealsImgLoad(this, 4)"
+                 onerror="handleMealsImgError(this, 4)"
+                 class="adaptive-media" />
+            <div id="meals-fallback-4" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
+              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 04 / 09 &bull; Uploaded Asset</div>
+              <div class="font-mono text-lg font-medium text-ink">129.jpg</div>
+              <p class="font-sans text-sm text-secondary max-w-md mx-auto">
+                Community gathering around a long buffet table serving shared dishes in patterned traditional attire.
+              </p>
+              <p class="font-mono text-xs text-muted pt-2">
+                Click &ldquo;Load Local JPGs&rdquo; above or drag &amp; drop local JPG files onto this frame to display the high-resolution image.
+              </p>
+            </div>
+          </div>
+
+          <!-- Slide 05: 130.jpg -->
+          <div id="meals-slide-5" data-filename="130.jpg" class="meals-slide hidden w-full">
+            <img src="130.jpg"
+                 alt="130.jpg — Two women in patterned wraps tending to rows of simmering cooking pots."
+                 onload="handleMealsImgLoad(this, 5)"
+                 onerror="handleMealsImgError(this, 5)"
+                 class="adaptive-media" />
+            <div id="meals-fallback-5" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
+              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 05 / 09 &bull; Uploaded Asset</div>
+              <div class="font-mono text-lg font-medium text-ink">130.jpg</div>
+              <p class="font-sans text-sm text-secondary max-w-md mx-auto">
+                Two women in patterned wraps tending to rows of simmering cooking pots.
+              </p>
+              <p class="font-mono text-xs text-muted pt-2">
+                Click &ldquo;Load Local JPGs&rdquo; above or drag &amp; drop local JPG files onto this frame to display the high-resolution image.
+              </p>
+            </div>
+          </div>
+
+          <!-- Slide 06: 131.jpg -->
+          <div id="meals-slide-6" data-filename="131.jpg" class="meals-slide hidden w-full">
+            <img src="131.jpg"
+                 alt="131.jpg — Group of four women in patterned wrappers stirring a large communal pot outdoors."
+                 onload="handleMealsImgLoad(this, 6)"
+                 onerror="handleMealsImgError(this, 6)"
+                 class="adaptive-media" />
+            <div id="meals-fallback-6" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
+              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 06 / 09 &bull; Uploaded Asset</div>
+              <div class="font-mono text-lg font-medium text-ink">131.jpg</div>
+              <p class="font-sans text-sm text-secondary max-w-md mx-auto">
+                Group of four women in patterned wrappers stirring a large communal pot outdoors.
+              </p>
+              <p class="font-mono text-xs text-muted pt-2">
+                Click &ldquo;Load Local JPGs&rdquo; above or drag &amp; drop local JPG files onto this frame to display the high-resolution image.
+              </p>
+            </div>
+          </div>
+
+          <!-- Slide 07: 326.jpg -->
+          <div id="meals-slide-7" data-filename="326.jpg" class="meals-slide hidden w-full">
+            <img src="326.jpg"
+                 alt="326.jpg — Ink line-art scene of a smiling man holding a stacked bag of street-side baked goods near a street sign."
+                 onload="handleMealsImgLoad(this, 7)"
+                 onerror="handleMealsImgError(this, 7)"
+                 class="adaptive-media" />
+            <div id="meals-fallback-7" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
+              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 07 / 09 &bull; Uploaded Asset</div>
+              <div class="font-mono text-lg font-medium text-ink">326.jpg</div>
+              <p class="font-sans text-sm text-secondary max-w-md mx-auto">
+                Ink line-art scene of a smiling man holding a stacked bag of street-side baked goods near a street sign.
+              </p>
+              <p class="font-mono text-xs text-muted pt-2">
+                Click &ldquo;Load Local JPGs&rdquo; above or drag &amp; drop local JPG files onto this frame to display the high-resolution image.
+              </p>
+            </div>
+          </div>
+
+          <!-- Slide 08: 327.jpg -->
+          <div id="meals-slide-8" data-filename="327.jpg" class="meals-slide hidden w-full">
+            <img src="327.jpg"
+                 alt="327.jpg — Ink line-art portrait of a vendor in headwrap and apron behind bowls and woven baskets of fresh produce."
+                 onload="handleMealsImgLoad(this, 8)"
+                 onerror="handleMealsImgError(this, 8)"
+                 class="adaptive-media" />
+            <div id="meals-fallback-8" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
+              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 08 / 09 &bull; Uploaded Asset</div>
+              <div class="font-mono text-lg font-medium text-ink">327.jpg</div>
+              <p class="font-sans text-sm text-secondary max-w-md mx-auto">
+                Ink line-art portrait of a vendor in headwrap and apron behind bowls and woven baskets of fresh produce.
+              </p>
+              <p class="font-mono text-xs text-muted pt-2">
+                Click &ldquo;Load Local JPGs&rdquo; above or drag &amp; drop local JPG files onto this frame to display the high-resolution image.
+              </p>
+            </div>
+          </div>
+
+          <!-- Slide 09: 330.jpg -->
+          <div id="meals-slide-9" data-filename="330.jpg" class="meals-slide hidden w-full">
+            <img src="330.jpg"
+                 alt="330.jpg — Ink line-art full-length study of a young man carrying two woven harvest buckets."
+                 onload="handleMealsImgLoad(this, 9)"
+                 onerror="handleMealsImgError(this, 9)"
+                 class="adaptive-media" />
+            <div id="meals-fallback-9" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
+              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 09 / 09 &bull; Uploaded Asset</div>
+              <div class="font-mono text-lg font-medium text-ink">330.jpg</div>
+              <p class="font-sans text-sm text-secondary max-w-md mx-auto">
+                Ink line-art full-length study of a young man carrying two woven harvest buckets.
+              </p>
+              <p class="font-mono text-xs text-muted pt-2">
+                Click &ldquo;Load Local JPGs&rdquo; above or drag &amp; drop local JPG files onto this frame to display the high-resolution image.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pt-2 border-t border-hairline flex flex-col sm:flex-row sm:items-start justify-between gap-3 text-xs text-secondary">
+          <div id="meals-caption" class="font-mono text-ink safe-wrap">
+            108 .jpg — Woman carrying a wrapped bundle balanced on her head against a hatched sage-green backdrop.
+          </div>
+          <p class="max-w-md sm:text-right">
+            Demonstrates 375-asset vector production, expressive everyday African scenes, and clean ink-to-colour stages directly aligned with ICI's educational briefs.
+          </p>
+        </div>
+      </article>
+
+      <!-- PROJECT 02: University of Edinburgh (ECA) — Everyday (4-Plate Format-Adaptive Carousel) -->
+      <article id="project-02-edinburgh"
+               onmouseenter="pauseCarouselAuto('edinburgh')"
+               onmouseleave="resumeCarouselAuto('edinburgh')"
+               class="border border-hairline bg-plate p-5 sm:p-8 space-y-5">
+
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-hairline pb-3">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-muted">
+              02 / University of Edinburgh (Edinburgh College of Art) &bull; Field Research Manual, Arusha, Tanzania &bull; Pushpi Bagchi, PhD
+            </span>
+            <h3 class="font-ojuju font-bold text-2xl text-ink mt-1">
+              Everyday: Participatory Approaches to Green Energy Design
+            </h3>
+          </div>
+          <a href="https://musondakabwe.com/university-of-edinburgh-illustrations" target="_blank" rel="noopener noreferrer"
+             class="font-mono text-xs underline underline-offset-4 text-ink hover:text-secondary safe-wrap no-print">
+            https://musondakabwe.com/university-of-edinburgh-illustrations &nearr;
+          </a>
+        </div>
+
+        <!-- Carousel Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <button type="button" onclick="stepCarousel('edinburgh', -1, true)"
+                    class="px-3 py-1.5 bg-canvas border border-hairline hover:border-ink text-ink cursor-pointer transition-colors">
+              &larr; Prev
+            </button>
+            <button type="button" onclick="stepCarousel('edinburgh', 1, true)"
+                    class="px-3 py-1.5 bg-canvas border border-hairline hover:border-ink text-ink cursor-pointer transition-colors">
+              Next &rarr;
+            </button>
+            <button type="button" id="edinburgh-auto-btn" onclick="toggleCarouselAuto('edinburgh')"
+                    class="px-3 py-1.5 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink cursor-pointer transition-colors">
+              Auto-Cycle: Off
+            </button>
+            <span id="edinburgh-counter" class="px-2 py-1 text-ink font-medium">01 / 04</span>
+          </div>
+          <span id="edinburgh-dims" class="font-mono text-xs text-muted">Aspect 920:440</span>
+        </div>
+
+        <!-- Plate Selector Buttons -->
+        <div role="tablist" aria-label="University of Edinburgh Field Manual Plates" class="flex flex-wrap items-center gap-1.5 no-print">
+          <button type="button" data-edinburgh-btn="1" onclick="goToCarouselSlide('edinburgh', 1, true)"
+                  class="edinburgh-slide-btn px-2.5 py-1 bg-ink text-canvas border border-ink font-mono text-xs cursor-pointer">Plate 01: Mapping</button>
+          <button type="button" data-edinburgh-btn="2" onclick="goToCarouselSlide('edinburgh', 2, true)"
+                  class="edinburgh-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">Plate 02: Solar &amp; Stove</button>
+          <button type="button" data-edinburgh-btn="3" onclick="goToCarouselSlide('edinburgh', 3, true)"
+                  class="edinburgh-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">Plate 03: Field Walk</button>
+          <button type="button" data-edinburgh-btn="4" onclick="goToCarouselSlide('edinburgh', 4, true)"
+                  class="edinburgh-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">Plate 04: Co-Design</button>
+        </div>
+
+        <!-- Format-Adaptive Stage for University of Edinburgh -->
+        <div id="edinburgh-stage" data-nat-w="920" data-nat-h="440" class="adaptive-stage bg-canvas border border-hairline p-2 sm:p-3">
+          <svg id="edinburgh-slide-1" data-nat-w="920" data-nat-h="440" viewBox="0 0 920 440" class="edinburgh-slide adaptive-media" role="img" aria-label="Plate 01: Community participatory mapping and household energy dialogue">
+            <rect width="920" height="440" fill="#FFFFFF" />
+            <path d="M0 265 Q190 155 376 248 Q590 168 920 256 L920 440 L0 440 Z" fill="#EFECE6" stroke="#111111" stroke-width="2" />
+            <path d="M0 324 Q460 288 920 324 L920 440 L0 440 Z" fill="#F7F6F3" stroke="#111111" stroke-width="2" />
+            <ellipse cx="176" cy="116" rx="112" ry="26" fill="#E2E0DB" stroke="#111111" stroke-width="2" />
+            <line x1="176" y1="142" x2="176" y2="312" stroke="#111111" stroke-width="3" />
+            <circle cx="272" cy="216" r="28" fill="#555555" stroke="#111111" stroke-width="2.2" />
+            <path d="M236 328 L248 252 Q272 242 296 252 L308 328 Z" fill="#111111" stroke="#111111" stroke-width="2.2" />
+            <polygon points="308,332 612,332 644,380 276,380" fill="#F7F6F3" stroke="#111111" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M344 356 Q428 342 508 362 T592 352" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 5" />
+            <rect x="388" y="344" width="24" height="18" fill="#FFFFFF" stroke="#111111" stroke-width="1.8" />
+            <circle cx="528" cy="356" r="10" fill="#E2E0DB" stroke="#111111" stroke-width="1.8" />
+            <circle cx="492" cy="204" r="28" fill="#767676" stroke="#111111" stroke-width="2.2" />
+            <path d="M456 328 L468 240 Q492 230 516 240 L528 328 Z" fill="#555555" stroke="#111111" stroke-width="2.2" />
+            <rect x="440" y="264" width="48" height="36" fill="#FFFFFF" stroke="#111111" stroke-width="2" />
+            <line x1="464" y1="264" x2="464" y2="300" stroke="#111111" stroke-width="1.8" />
+            <circle cx="672" cy="212" r="28" fill="#555555" stroke="#111111" stroke-width="2.2" />
+            <path d="M636 328 L648 248 Q672 238 696 248 L708 328 Z" fill="#E2E0DB" stroke="#111111" stroke-width="2.2" />
+            <line x1="644" y1="268" x2="588" y2="340" stroke="#111111" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+
+          <svg id="edinburgh-slide-2" data-nat-w="920" data-nat-h="440" viewBox="0 0 920 440" class="edinburgh-slide adaptive-media hidden" role="img" aria-label="Plate 02: Off-grid solar panel, battery pack, and clean cookstove demonstration">
+            <rect width="920" height="440" fill="#FFFFFF" />
+            <circle cx="808" cy="84" r="34" fill="#F7F6F3" stroke="#111111" stroke-width="2.2" />
+            <path d="M0 332 L920 332 L920 440 L0 440 Z" fill="#F7F6F3" stroke="#111111" stroke-width="2" />
+            <rect x="68" y="208" width="192" height="128" fill="#FFFFFF" stroke="#111111" stroke-width="2.2" />
+            <polygon points="48,212 164,132 280,212" fill="#E2E0DB" stroke="#111111" stroke-width="2.2" stroke-linejoin="round" />
+            <rect x="128" y="256" width="44" height="80" fill="#F7F6F3" stroke="#111111" stroke-width="2" />
+            <polygon points="144,152 232,152 248,190 128,190" fill="#FFFFFF" stroke="#111111" stroke-width="2" />
+            <line x1="188" y1="152" x2="188" y2="190" stroke="#111111" stroke-width="1.5" />
+            <line x1="136" y1="172" x2="240" y2="172" stroke="#111111" stroke-width="1.5" />
+            <path d="M236 190 Q304 236 328 288" fill="none" stroke="#111111" stroke-width="2" />
+            <rect x="308" y="284" width="64" height="48" fill="#FFFFFF" stroke="#111111" stroke-width="2.2" />
+            <rect x="320" y="294" width="40" height="14" fill="#E2E0DB" stroke="#111111" stroke-width="1.6" />
+            <circle cx="464" cy="188" r="30" fill="#767676" stroke="#111111" stroke-width="2.2" />
+            <path d="M424 332 L436 228 Q464 218 492 228 L504 332 Z" fill="#111111" stroke="#111111" stroke-width="2.2" />
+            <path d="M556 272 L632 272 L644 332 L544 332 Z" fill="#E2E0DB" stroke="#111111" stroke-width="2.2" stroke-linejoin="round" />
+            <rect x="576" y="296" width="36" height="36" fill="#111111" />
+            <ellipse cx="594" cy="254" rx="40" ry="20" fill="#FFFFFF" stroke="#111111" stroke-width="2.2" />
+            <path d="M582 224 Q574 206 586 192" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" />
+            <path d="M606 224 Q598 206 610 192" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" />
+            <circle cx="728" cy="192" r="30" fill="#555555" stroke="#111111" stroke-width="2.2" />
+            <path d="M688 332 L700 232 Q728 222 756 232 L768 332 Z" fill="#767676" stroke="#111111" stroke-width="2.2" />
+          </svg>
+
+          <svg id="edinburgh-slide-3" data-nat-w="920" data-nat-h="440" viewBox="0 0 920 440" class="edinburgh-slide adaptive-media hidden" role="img" aria-label="Plate 03: Field observation and transect walk with local farmers">
+            <rect width="920" height="440" fill="#FFFFFF" />
+            <path d="M0 312 Q460 280 920 312 L920 440 L0 440 Z" fill="#F7F6F3" stroke="#111111" stroke-width="2" />
+            <g stroke="#111111" stroke-width="2">
+              <line x1="92" y1="192" x2="92" y2="312" stroke-width="3" />
+              <path d="M92 224 Q52 204 44 236 Q72 244 92 224 Z" fill="#E2E0DB" />
+              <path d="M92 236 Q132 216 140 248 Q112 256 92 236 Z" fill="#767676" />
+              <line x1="188" y1="176" x2="188" y2="312" stroke-width="3" />
+              <path d="M188 212 Q148 192 140 224 Q168 232 188 212 Z" fill="#767676" />
+              <path d="M188 224 Q228 204 236 236 Q208 244 188 224 Z" fill="#E2E0DB" />
+            </g>
+            <circle cx="352" cy="176" r="30" fill="#555555" stroke="#111111" stroke-width="2.2" />
+            <path d="M316 316 L328 216 Q352 206 376 216 L388 316 Z" fill="#E2E0DB" stroke="#111111" stroke-width="2.2" />
+            <line x1="324" y1="240" x2="256" y2="224" stroke="#111111" stroke-width="2.4" stroke-linecap="round" />
+            <line x1="336" y1="316" x2="324" y2="376" stroke="#111111" stroke-width="3" stroke-linecap="round" />
+            <line x1="368" y1="316" x2="384" y2="376" stroke="#111111" stroke-width="3" stroke-linecap="round" />
+            <circle cx="512" cy="180" r="30" fill="#767676" stroke="#111111" stroke-width="2.2" />
+            <path d="M476 316 L488 220 Q512 210 536 220 L548 316 Z" fill="#111111" stroke="#111111" stroke-width="2.2" />
+            <rect x="448" y="244" width="44" height="32" fill="#FFFFFF" stroke="#111111" stroke-width="2" />
+            <line x1="496" y1="316" x2="484" y2="376" stroke="#111111" stroke-width="3" stroke-linecap="round" />
+            <line x1="528" y1="316" x2="544" y2="376" stroke="#111111" stroke-width="3" stroke-linecap="round" />
+            <rect x="668" y="216" width="176" height="100" fill="#FFFFFF" stroke="#111111" stroke-width="2.2" />
+            <polygon points="652,220 756,148 860,220" fill="#E2E0DB" stroke="#111111" stroke-width="2.2" stroke-linejoin="round" />
+            <rect x="732" y="256" width="40" height="60" fill="#F7F6F3" stroke="#111111" stroke-width="2" />
+          </svg>
+
+          <svg id="edinburgh-slide-4" data-nat-w="920" data-nat-h="440" viewBox="0 0 920 440" class="edinburgh-slide adaptive-media hidden" role="img" aria-label="Plate 04: Co-design workshop with community members reviewing illustrated feedback cards">
+            <rect width="920" height="440" fill="#FFFFFF" />
+            <path d="M0 348 L920 348 L920 440 L0 440 Z" fill="#F7F6F3" stroke="#111111" stroke-width="2" />
+            <circle cx="192" cy="172" r="30" fill="#555555" stroke="#111111" stroke-width="2.2" />
+            <path d="M152 304 L164 212 Q192 202 220 212 L232 304 Z" fill="#E2E0DB" stroke="#111111" stroke-width="2.2" />
+            <circle cx="460" cy="160" r="30" fill="#767676" stroke="#111111" stroke-width="2.2" />
+            <path d="M420 304 L432 200 Q460 190 488 200 L500 304 Z" fill="#111111" stroke="#111111" stroke-width="2.2" />
+            <circle cx="728" cy="172" r="30" fill="#555555" stroke="#111111" stroke-width="2.2" />
+            <path d="M688 304 L700 212 Q728 202 756 212 L768 304 Z" fill="#767676" stroke="#111111" stroke-width="2.2" />
+            <rect x="128" y="292" width="664" height="24" fill="#FFFFFF" stroke="#111111" stroke-width="2.2" />
+            <rect x="172" y="316" width="24" height="72" fill="#E2E0DB" stroke="#111111" stroke-width="2" />
+            <rect x="724" y="316" width="24" height="72" fill="#E2E0DB" stroke="#111111" stroke-width="2" />
+            <rect x="232" y="256" width="96" height="64" fill="#FFFFFF" stroke="#111111" stroke-width="2" transform="rotate(-4 232 256)" />
+            <circle cx="272" cy="284" r="12" fill="#E2E0DB" stroke="#111111" stroke-width="1.8" />
+            <rect x="404" y="252" width="108" height="68" fill="#FFFFFF" stroke="#111111" stroke-width="2" />
+            <rect x="424" y="268" width="32" height="32" fill="#111111" stroke="#111111" stroke-width="1.6" />
+            <line x1="468" y1="276" x2="496" y2="276" stroke="#111111" stroke-width="2" />
+            <line x1="468" y1="290" x2="492" y2="290" stroke="#111111" stroke-width="2" />
+            <rect x="588" y="256" width="96" height="64" fill="#FFFFFF" stroke="#111111" stroke-width="2" transform="rotate(4 588 256)" />
+            <path d="M612 292 L632 272 L656 296" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="pt-2 border-t border-hairline flex flex-col sm:flex-row sm:items-start justify-between gap-3 text-xs text-secondary">
+          <div id="edinburgh-caption" class="font-mono text-ink safe-wrap">
+            Plate 01 — Community Participatory Mapping &amp; Household Energy Dialogue
+          </div>
+          <p class="max-w-md sm:text-right">
+            Recurring characters, step-by-step instructional sequences, and low-text rural visual storytelling built for participatory field testing.
+          </p>
+        </div>
+      </article>
+
+      <!-- PROJECTS 03, 04, 05 Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- PROJECT 03: Mastercard Foundation & ADEA -->
+        <article id="project-03-mastercard" class="border border-hairline bg-plate p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted border-b border-hairline pb-2">
+              03 / Mastercard Foundation &amp; ADEA &bull; 2020
+            </div>
+            <div class="bg-canvas border border-hairline p-2">
+              <svg viewBox="0 0 400 260" class="adaptive-media" role="img" aria-label="Mastercard Foundation and ADEA Secondary Education in Africa: Perspectives of African Youth">
+                <rect width="400" height="260" fill="#FFFFFF" />
+                <path d="M0 198 Q200 182 400 198 L400 260 L0 260 Z" fill="#F7F6F3" stroke="#111111" stroke-width="2" />
+                <circle cx="332" cy="64" r="24" fill="#E2E0DB" stroke="#111111" stroke-width="2" />
+                <circle cx="112" cy="102" r="20" fill="#555555" stroke="#111111" stroke-width="2" />
+                <path d="M84 200 L94 132 Q112 124 130 132 L140 200 Z" fill="#111111" stroke="#111111" stroke-width="2" />
+                <polygon points="88,148 112,154 112,176 88,170" fill="#FFFFFF" stroke="#111111" stroke-width="1.8" />
+                <polygon points="136,148 112,154 112,176 136,170" fill="#FFFFFF" stroke="#111111" stroke-width="1.8" />
+                <circle cx="204" cy="96" r="20" fill="#767676" stroke="#111111" stroke-width="2" />
+                <path d="M174 200 L184 126 Q204 118 224 126 L234 200 Z" fill="#E2E0DB" stroke="#111111" stroke-width="2" />
+                <rect x="186" y="144" width="36" height="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.8" />
+                <circle cx="296" cy="104" r="20" fill="#555555" stroke="#111111" stroke-width="2" />
+                <path d="M268 200 L278 134 Q296 126 314 134 L324 200 Z" fill="#767676" stroke="#111111" stroke-width="2" />
+              </svg>
+            </div>
+            <h3 class="font-ojuju font-bold text-xl text-ink leading-snug">
+              Secondary Education in Africa (Perspectives of African Youth)
+            </h3>
+            <p class="text-xs sm:text-sm text-secondary leading-relaxed">
+              Editorial and youth-focused illustrations for the Mastercard Foundation and ADEA report spanning Pan-African, Ghana, and East African youth education and skills pathways.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-hairline font-mono text-[11px] text-muted">
+            Pan-African / Ghana &amp; East Africa (2020)
+          </div>
+        </article>
+
+        <!-- PROJECT 04: POWA — Unspoken -->
+        <article id="project-04-powa" class="border border-hairline bg-plate p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted border-b border-hairline pb-2">
+              04 / People Opposing Women Abuse (POWA)
+            </div>
+            <div class="bg-canvas border border-hairline p-2">
+              <svg viewBox="0 0 400 260" class="adaptive-media" role="img" aria-label="POWA Unspoken Community Awareness Campaign">
+                <rect width="400" height="260" fill="#FFFFFF" />
+                <circle cx="200" cy="130" r="86" fill="#F7F6F3" stroke="#111111" stroke-width="1.8" />
+                <circle cx="164" cy="102" r="20" fill="#555555" stroke="#111111" stroke-width="2" />
+                <path d="M132 198 L144 134 Q164 126 184 134 L196 198 Z" fill="#111111" stroke="#111111" stroke-width="2" />
+                <circle cx="236" cy="106" r="19" fill="#767676" stroke="#111111" stroke-width="2" />
+                <path d="M208 198 L218 138 Q236 130 254 138 L264 198 Z" fill="#E2E0DB" stroke="#111111" stroke-width="2" />
+                <path d="M178 152 Q200 162 222 150" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 class="font-ojuju font-bold text-xl text-ink leading-snug">
+              Unspoken Community Awareness Campaign
+            </h3>
+            <p class="text-xs sm:text-sm text-secondary leading-relaxed">
+              Sensitive public awareness and community support illustrations produced in South Africa, balancing emotional clarity with respectful, non-stigmatising visual representation.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-hairline font-mono text-[11px] text-muted">
+            South Africa &bull; Safeguarding &amp; Awareness
+          </div>
+        </article>
+
+        <!-- PROJECT 05: Climate Risk Lab & ACET -->
+        <article id="project-05-climate-acet" class="border border-hairline bg-plate p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-muted border-b border-hairline pb-2">
+              05 / Climate Risk Lab &amp; ACET
+            </div>
+            <div class="bg-canvas border border-hairline p-2">
+              <svg viewBox="0 0 400 260" class="adaptive-media" role="img" aria-label="Climate Risk Lab (University of Stellenbosch / Impact Media Lab) and ACET Visual Systems">
+                <rect width="400" height="260" fill="#FFFFFF" />
+                <path d="M0 192 Q200 174 400 192 L400 260 L0 260 Z" fill="#F7F6F3" stroke="#111111" stroke-width="2" />
+                <circle cx="64" cy="58" r="18" fill="#E2E0DB" stroke="#111111" stroke-width="2" />
+                <circle cx="138" cy="106" r="17" fill="#555555" stroke="#111111" stroke-width="2" />
+                <path d="M114 196 L122 132 Q138 124 154 132 L162 196 Z" fill="#111111" stroke="#111111" stroke-width="2" />
+                <rect x="218" y="64" width="144" height="96" fill="#FFFFFF" stroke="#111111" stroke-width="2" />
+                <line x1="238" y1="138" x2="342" y2="138" stroke="#111111" stroke-width="1.8" />
+                <rect x="248" y="110" width="20" height="28" fill="#E2E0DB" stroke="#111111" stroke-width="1.6" />
+                <rect x="280" y="92" width="20" height="46" fill="#767676" stroke="#111111" stroke-width="1.6" />
+                <rect x="312" y="76" width="20" height="62" fill="#111111" stroke="#111111" stroke-width="1.6" />
+              </svg>
+            </div>
+            <h3 class="font-ojuju font-bold text-xl text-ink leading-snug">
+              Scientific, Environmental &amp; Economic Visual Systems
+            </h3>
+            <p class="text-xs sm:text-sm text-secondary leading-relaxed">
+              Educational visual systems developed with Climate Risk Lab (University of Stellenbosch / Impact Media Lab) and ACET, translating complex environmental and economic research into clear diagrams and human-centred visuals.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-hairline font-mono text-[11px] text-muted">
+            Stellenbosch / Impact Media Lab &amp; ACET
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 03 — PART 1: TECHNICAL PROPOSAL (70% WEIGHT)                  -->
+    <!-- ===================================================================== -->
+    <section id="section-technical" class="space-y-10 border-b border-hairline pb-16 print-break-before">
+      <div class="border-b border-ink pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.12em] text-muted">03 / Technical Proposal (70 Points)</p>
+          <h2 class="font-ojuju font-bold text-3xl text-ink mt-1">Part 1: Technical Proposal</h2>
+        </div>
+        <button type="button" onclick="printDossier('technical')"
+                class="no-print px-4 py-2 bg-canvas border border-ink hover:bg-plate font-mono text-xs uppercase tracking-wider text-ink shrink-0 cursor-pointer">
+          Print Technical PDF
+        </button>
+      </div>
+
+      <div class="divide-y divide-hairline">
+
+        <!-- 1. Introduction & Applicant Profile -->
+        <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-4">
+            <span class="font-mono text-xs text-muted">01</span>
+            <h3 class="font-ojuju font-bold text-xl text-ink mt-1">Introduction &amp; Applicant Profile</h3>
+          </div>
+          <div class="md:col-span-8 space-y-3 text-sm text-secondary leading-relaxed">
+            <p>
+              <strong class="text-ink font-medium">Musonda Kabwe</strong> is a Zambian-born, Johannesburg-based independent illustrator and visual artist specialising in figurative, narrative, and educational visual storytelling across international development, research, publishing, and public awareness campaigns.
+            </p>
+            <p>
+              Operating from Johannesburg (<strong class="text-ink font-medium">UTC+2</strong>), my schedule aligns directly with both the ICI Secretariat in Switzerland (CET/CEST) and ICI's regional offices in Côte d'Ivoire, Ghana, and Cameroon (GMT/WAT). All artworks are delivered in natively layered, editable vector and raster formats (<code class="font-mono text-xs text-ink">.ai</code>, <code class="font-mono text-xs text-ink">.eps</code>, <code class="font-mono text-xs text-ink">.svg</code>, <code class="font-mono text-xs text-ink">.psd</code>, <code class="font-mono text-xs text-ink">.indd</code>) plus print and digital exports, backed by strong English fluency and structured bilingual English/French localisation workflows.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. Relevant Portfolio & Style Alignment -->
+        <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-4">
+            <span class="font-mono text-xs text-muted">02</span>
+            <h3 class="font-ojuju font-bold text-xl text-ink mt-1">Relevant Portfolio &amp; Style Alignment</h3>
+          </div>
+          <div class="md:col-span-8 space-y-3 text-sm text-secondary leading-relaxed">
+            <p>
+              My illustration style matches ICI's requirement for two-dimensional, figurative, semi-realistic, hand-drawn educational artwork with clear outlines, solid colours, expressive characters, and readable everyday compositions:
+            </p>
+            <ul class="space-y-2 list-disc pl-5">
+              <li><strong class="text-ink font-medium">Meals from the Motherland (375-asset series):</strong> High-volume vector production depicting everyday African food preparation, harvests, and community life with consistent linework and colour palettes.</li>
+              <li><strong class="text-ink font-medium">University of Edinburgh (ECA) — <em>Everyday</em>:</strong> Illustrated participatory field research manual created for rural communities in Arusha, Tanzania, featuring recurring characters and low-text instructional sequences.</li>
+              <li><strong class="text-ink font-medium">Mastercard Foundation &amp; ADEA — <em>Secondary Education in Africa</em>:</strong> Editorial and youth report illustrations reflecting lived educational and vocational realities across Pan-African, Ghanaian, and East African contexts.</li>
+              <li><strong class="text-ink font-medium">POWA — <em>Unspoken</em> &amp; Climate Risk Lab / ACET:</strong> Community safeguarding campaign art and environmental/economic educational visual systems built for rapid comprehension.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3. Understanding of ICI's Needs & Operational Context -->
+        <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-4">
+            <span class="font-mono text-xs text-muted">03</span>
+            <h3 class="font-ojuju font-bold text-xl text-ink mt-1">Understanding of ICI's Needs &amp; Operational Context</h3>
+          </div>
+          <div class="md:col-span-8 space-y-3 text-sm text-secondary leading-relaxed">
+            <p>
+              <strong class="text-ink font-medium">Low-Text Comprehension &amp; Cultural Accuracy:</strong> Compositions rely on clear silhouettes, unambiguous gestures, and readable cause-and-effect framing so audiences understand messages without relying solely on text or colour coding. Modular layers allow tailored adaptation to agricultural tools, crops, clothing, and domestic environments across Côte d'Ivoire, Ghana, and Cameroon.
+            </p>
+            <p>
+              <strong class="text-ink font-medium">Inclusive Representation &amp; Child Safeguarding:</strong> Illustrations ensure balanced, respectful representation of girls, boys, women, men, elders, and persons with disabilities without stigmatisation. Hazardous cocoa-farming tasks (machete handling, heavy loads, agrochemical exposure) are depicted accurately without downplaying risks to children, strictly upholding ICI's zero-tolerance Child Safeguarding policy.
+            </p>
+            <div class="bg-plate border border-ink p-4 text-xs sm:text-sm text-ink">
+              <strong class="font-mono uppercase tracking-wider text-xs block mb-1">Strict 0% Generative AI Pledge</strong>
+              No generative artificial intelligence tools are used to create or edit ICI illustrations, and confidential documents or identifiable personal photos are never uploaded to external AI platforms. Every deliverable is 100% hand-crafted and vector-built from scratch, ensuring full copyright transfer and clean editable source files.
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Capacity & Expected Response Times -->
+        <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-4">
+            <span class="font-mono text-xs text-muted">04</span>
+            <h3 class="font-ojuju font-bold text-xl text-ink mt-1">Capacity &amp; Expected Response Times</h3>
+          </div>
+          <div class="md:col-span-8 space-y-3 text-sm text-secondary leading-relaxed">
+            <p>
+              Structured independent studio capacity to manage <strong class="text-ink font-medium">2 to 3 parallel workstreams</strong> simultaneously (such as multi-module flipbook production running alongside standalone posters or country/language adaptations) while consolidating feedback from multiple country teams.
+            </p>
+            <ul class="divide-y divide-hairline border-t border-b border-hairline font-mono text-xs text-ink">
+              <li class="py-2.5 flex justify-between gap-4"><span class="text-muted">Initial Brief &amp; Query Acknowledgement</span><span>4–6 business hours</span></li>
+              <li class="py-2.5 flex justify-between gap-4"><span class="text-muted">Brief Clarification &amp; Timeline Confirmation</span><span>Within 24 hours</span></li>
+              <li class="py-2.5 flex justify-between gap-4"><span class="text-muted">Field-Testing Revision Turnaround</span><span>24–48 business hours</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 5. Proposed Workflow & Quality Assurance -->
+        <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-4">
+            <span class="font-mono text-xs text-muted">05</span>
+            <h3 class="font-ojuju font-bold text-xl text-ink mt-1">Proposed Workflow &amp; Quality Assurance</h3>
+          </div>
+          <div class="md:col-span-8 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-ink font-mono text-[11px] uppercase tracking-wider text-muted">
+                  <th class="py-2 pr-4">Stage</th>
+                  <th class="py-2 pr-4">Scope &amp; Quality Checks</th>
+                  <th class="py-2 text-right">Window</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline">
+                <tr>
+                  <td class="py-3 pr-4 font-medium text-ink whitespace-nowrap">Stage 1: Briefing &amp; Visual Alignment</td>
+                  <td class="py-3 pr-4 text-secondary">Review creative brief, country context, style references, accessibility rules, and safeguarding guidelines.</td>
+                  <td class="py-3 text-right font-mono text-xs text-ink whitespace-nowrap">Days 1–2</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-medium text-ink whitespace-nowrap">Stage 2: Rough Sketches &amp; Storyboards</td>
+                  <td class="py-3 pr-4 text-secondary">Deliver black-and-white compositional sketches to verify narrative clarity, cultural details, and risk depiction.</td>
+                  <td class="py-3 text-right font-mono text-xs text-ink whitespace-nowrap">Days 3–5</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-medium text-ink whitespace-nowrap">Stage 3: Coloured Artwork &amp; Revisions</td>
+                  <td class="py-3 pr-4 text-secondary">Apply clean outlines and solid colour palette; incorporate 2 consolidated revision rounds across ICI teams.</td>
+                  <td class="py-3 text-right font-mono text-xs text-ink whitespace-nowrap">Days 6–9</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-medium text-ink whitespace-nowrap">Stage 4: Field-Testing &amp; Source Handover</td>
+                  <td class="py-3 pr-4 text-secondary">Execute audience field-testing updates and hand over layered editable source files (.ai/.psd) + print/digital exports.</td>
+                  <td class="py-3 text-right font-mono text-xs text-ink whitespace-nowrap">Days 10–12+</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6. Availability & Typical Production Timelines -->
+        <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-4">
+            <span class="font-mono text-xs text-muted">06</span>
+            <h3 class="font-ojuju font-bold text-xl text-ink mt-1">Availability &amp; Typical Production Timelines</h3>
+          </div>
+          <div class="md:col-span-8 space-y-3 text-sm text-secondary leading-relaxed">
+            <p>
+              Available for immediate onboarding upon framework signature, with dedicated production capacity reserved from <strong class="text-ink font-medium">February 2027 onward</strong> for the initial child labour awareness flipbook batch of <strong class="text-ink font-medium">25–35 scenes delivered in 4–5 weeks</strong> via staged weekly milestones.
+            </p>
+            <ul class="divide-y divide-hairline border-t border-b border-hairline text-xs sm:text-sm">
+              <li class="py-2 flex justify-between gap-4"><span>Standalone character, setting, or pictogram set (3–5 items)</span><span class="font-mono text-xs text-ink shrink-0">2–3 business days</span></li>
+              <li class="py-2 flex justify-between gap-4"><span>Single full narrative scene (flipbook page or poster)</span><span class="font-mono text-xs text-ink shrink-0">2–3 business days</span></li>
+              <li class="py-2 flex justify-between gap-4"><span>Thematic flipbook module (8–12 sequential scenes)</span><span class="font-mono text-xs text-ink shrink-0">10–14 business days</span></li>
+              <li class="py-2 flex justify-between gap-4"><span>Initial child labour flipbook batch (25–35 scenes, Feb 2027)</span><span class="font-mono text-xs font-medium text-ink shrink-0">4–5 weeks</span></li>
+              <li class="py-2 flex justify-between gap-4"><span>Country, language, or format adaptation of existing scene</span><span class="font-mono text-xs text-ink shrink-0">1–2 business days</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 7. Professional References -->
+        <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-4">
+            <span class="font-mono text-xs text-muted">07</span>
+            <h3 class="font-ojuju font-bold text-xl text-ink mt-1">Professional References</h3>
+          </div>
+          <div class="md:col-span-8 divide-y divide-hairline border-t border-b border-hairline text-sm">
+            <div class="py-3">
+              <div class="font-medium text-ink">1. Pushpi Bagchi, PhD — University of Edinburgh (Edinburgh College of Art)</div>
+              <div class="text-xs text-secondary mt-0.5">Project: <em>Everyday – Participatory Approaches to Green Energy Design</em> (Illustrated Field Research Manual, Arusha, Tanzania).</div>
+            </div>
+            <div class="py-3">
+              <div class="font-medium text-ink">2. Lee Brennan / Kika Tuff — Impact Media Lab</div>
+              <div class="text-xs text-secondary mt-0.5">Project: Climate Risk Lab Scientific &amp; Environmental Educational Visual System (University of Stellenbosch).</div>
+            </div>
+            <div class="py-3">
+              <div class="font-medium text-ink">3. Mastercard Foundation / ADEA Editorial &amp; Youth Research Team</div>
+              <div class="text-xs text-secondary mt-0.5">Project: <em>Secondary Education in Africa (Perspectives of African Youth)</em> — Illustrated Report Series.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 04 — PART 2: FINANCIAL PROPOSAL (30% WEIGHT) & ESTIMATOR      -->
+    <!-- ===================================================================== -->
+    <section id="section-financial" class="space-y-12 print-break-before">
+      <div class="border-b border-ink pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.12em] text-muted">04 / Financial Proposal (30 Points)</p>
+          <h2 class="font-ojuju font-bold text-3xl text-ink mt-1">Part 2: Financial Proposal</h2>
+          <p class="text-xs sm:text-sm text-secondary mt-1">
+            All original illustration rates below include briefing review, initial rough sketches, final linework and colour rendering, <strong class="text-ink font-medium">two (2) consolidated revision rounds</strong>, and delivery of <strong class="text-ink font-medium">layered editable source files</strong> (.ai/.eps/.psd) plus print and digital export formats.
+          </p>
+        </div>
+        <button type="button" onclick="printDossier('financial')"
+                class="no-print px-4 py-2 bg-canvas border border-ink hover:bg-plate font-mono text-xs uppercase tracking-wider text-ink shrink-0 cursor-pointer">
+          Print Financial PDF
+        </button>
+      </div>
+
+      <!-- Rate Tables -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+        <!-- Table 1: Original Illustration Unit Rates in USD -->
+        <div class="lg:col-span-7 space-y-3">
+          <h3 class="font-mono text-xs uppercase tracking-[0.12em] font-medium text-ink border-b border-ink pb-2">
+            Table 1: Original Illustration Unit Rates (USD)
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-hairline font-mono text-[11px] uppercase tracking-wider text-muted">
+                  <th class="py-2.5 pr-4">Deliverable</th>
+                  <th class="py-2.5 px-3">Unit Basis</th>
+                  <th class="py-2.5 pl-3 text-right">Rate (USD)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline">
+                <tr>
+                  <td class="py-3 pr-4">
+                    <div class="font-medium text-ink">1.1 Full Narrative Scene</div>
+                    <div class="text-xs text-secondary">Multi-character educational scene in rural/agricultural setting; includes 2 revision rounds &amp; editable source files.</div>
+                  </td>
+                  <td class="py-3 px-3 font-mono text-xs text-muted whitespace-nowrap">Per scene</td>
+                  <td class="py-3 pl-3 text-right font-mono font-medium text-ink whitespace-nowrap">$310</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4">
+                    <div class="font-medium text-ink">1.2 Illustrated Sequence (3 Panels)</div>
+                    <div class="text-xs text-secondary">Cohesive 3-panel sequence showing cause-and-effect or safe vs. hazardous tasks; includes 2 revision rounds &amp; source files.</div>
+                  </td>
+                  <td class="py-3 px-3 font-mono text-xs text-muted whitespace-nowrap">Per 3 panels</td>
+                  <td class="py-3 pl-3 text-right font-mono font-medium text-ink whitespace-nowrap">$750</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4">
+                    <div class="font-medium text-ink">1.3 Standalone Character or Setting</div>
+                    <div class="text-xs text-secondary">Full-body recurring character or modular agricultural/domestic environment; includes 2 revision rounds &amp; source files.</div>
+                  </td>
+                  <td class="py-3 px-3 font-mono text-xs text-muted whitespace-nowrap">Per asset</td>
+                  <td class="py-3 pl-3 text-right font-mono font-medium text-ink whitespace-nowrap">$170</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4">
+                    <div class="font-medium text-ink">1.4 Standalone Object / Pictogram</div>
+                    <div class="text-xs text-secondary">Single tool, protective item, icon, or instructional diagram; includes 2 revision rounds &amp; source files.</div>
+                  </td>
+                  <td class="py-3 px-3 font-mono text-xs text-muted whitespace-nowrap">Per item</td>
+                  <td class="py-3 pl-3 text-right font-mono font-medium text-ink whitespace-nowrap">$75</td>
+                </tr>
+                <tr class="bg-plate">
+                  <td class="py-3 pr-4">
+                    <div class="font-medium text-ink">1.5 Volume Bundle (25+ Scenes)</div>
+                    <div class="text-xs text-secondary">Discounted unit rate for batch commissions of 25 or more narrative scenes (e.g., Feb 2027 flipbook); includes 2 revision rounds &amp; source files.</div>
+                  </td>
+                  <td class="py-3 px-3 font-mono text-xs text-ink whitespace-nowrap">Per scene (25+)</td>
+                  <td class="py-3 pl-3 text-right font-mono font-medium text-ink whitespace-nowrap">$260</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Table 2: Adaptations & Additional Services -->
+        <div class="lg:col-span-5 space-y-3">
+          <h3 class="font-mono text-xs uppercase tracking-[0.12em] font-medium text-ink border-b border-ink pb-2">
+            Table 2: Adaptations &amp; Additional Services (USD)
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-hairline font-mono text-[11px] uppercase tracking-wider text-muted">
+                  <th class="py-2.5 pr-4">Service</th>
+                  <th class="py-2.5 pl-3 text-right">Rate (USD)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline">
+                <tr>
+                  <td class="py-3 pr-4">
+                    <div class="font-medium text-ink">2.1 Cultural / Country Context Adaptation</div>
+                    <div class="text-xs text-secondary">Adapting clothing, crops, tools, or architecture for Côte d'Ivoire, Ghana, or Cameroon.</div>
+                  </td>
+                  <td class="py-3 pl-3 text-right font-mono font-medium text-ink whitespace-nowrap">$100 / scene</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4">
+                    <div class="font-medium text-ink">2.2 Linguistic / Layout Format Adaptation</div>
+                    <div class="text-xs text-secondary">Adapting text layers or aspect ratios for EN/FR/local languages and print/digital formats.</div>
+                  </td>
+                  <td class="py-3 pl-3 text-right font-mono font-medium text-ink whitespace-nowrap">$55 / file</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4">
+                    <div class="font-medium text-ink">2.3 Post-Field-Testing Revisions</div>
+                    <div class="text-xs text-secondary">Updates following audience testing or additional rounds beyond the 2 included rounds.</div>
+                  </td>
+                  <td class="py-3 pl-3 text-right font-mono font-medium text-ink whitespace-nowrap">$55 / hr<br /><span class="text-[11px] text-muted">or $75 / scene</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4">
+                    <div class="font-medium text-ink">2.4 Custom Visual Style Guide / Character Bible</div>
+                    <div class="text-xs text-secondary">Reusable character turnaround sheet, colour swatches, and visual consistency guide.</div>
+                  </td>
+                  <td class="py-3 pl-3 text-right font-mono font-medium text-ink whitespace-nowrap">$400 / sheet</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Commercial Terms -->
+      <div class="border-t border-hairline pt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm text-secondary leading-relaxed">
+        <div class="space-y-1.5">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Currency &amp; Zero-Rated VAT</div>
+          <p>
+            Quoted in <strong class="text-ink font-medium">United States Dollars (USD)</strong> (CHF equivalent available upon request). As an independent service provider registered in South Africa exporting creative services to ICI's Secretariat in Switzerland, services qualify as <strong class="text-ink font-medium">zero-rated (0% VAT)</strong> under South African cross-border export regulations.
+          </p>
+        </div>
+        <div class="space-y-1.5">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted">90-Day Validity &amp; Milestone Payments</div>
+          <p>
+            Valid for <strong class="text-ink font-medium">90 calendar days</strong> from 14 January 2027 (through <strong class="text-ink font-medium">14 April 2027</strong>). Assignments under $2,500: 100% upon final approval (Net 30). Batch commissions (25+ scenes): <strong class="text-ink font-medium">30%</strong> on brief sign-off, <strong class="text-ink font-medium">40%</strong> on rough sketch approval, and <strong class="text-ink font-medium">30%</strong> on final editable source file delivery.
+          </p>
+        </div>
+        <div class="space-y-1.5">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Full Worldwide Copyright Transfer</div>
+          <p>
+            Upon full payment of the agreed assignment fee, <strong class="text-ink font-medium">full worldwide copyright and usage rights</strong> for all commissioned illustrations transfer unconditionally to the International Cocoa Initiative (ICI) for educational, awareness-raising, print, and digital distribution.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Assignment Cost Estimator -->
+      <div id="section-estimator" class="border-t border-ink pt-10 space-y-6 no-print">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.12em] text-muted">Interactive Budget Tool</p>
+            <h3 class="font-ojuju font-bold text-2xl text-ink mt-1">Assignment Cost Estimator</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <button type="button" onclick="applyEstimatorPreset('flipbook30')"
+                    class="px-3 py-1.5 bg-ink text-canvas hover:bg-secondary cursor-pointer transition-colors">
+              Feb 2027 Flipbook Batch: 30 Scenes + 3 Country Adaptations
+            </button>
+            <button type="button" onclick="applyEstimatorPreset('module10')"
+                    class="px-3 py-1.5 bg-plate text-ink border border-hairline hover:border-ink cursor-pointer transition-colors">
+              Single Thematic Module: 10 Scenes + 6 Pictograms
+            </button>
+            <button type="button" onclick="applyEstimatorPreset('reset')"
+                    class="px-3 py-1.5 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink cursor-pointer transition-colors">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start bg-plate border border-hairline p-6 sm:p-8">
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+            <div class="bg-canvas border border-hairline p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="calc-scenes" class="text-xs font-medium text-ink">Narrative Scenes</label>
+                <span id="calc-scene-unit-label" class="font-mono text-xs text-ink">$260 ea (25+ rate)</span>
+              </div>
+              <input id="calc-scenes" type="number" min="0" max="500" value="30"
+                     oninput="recalculateEstimate()"
+                     class="w-full px-3 py-2 bg-plate border border-hairline font-mono text-sm text-ink focus:outline-none focus:border-ink" />
+            </div>
+
+            <div class="bg-canvas border border-hairline p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="calc-seq" class="text-xs font-medium text-ink">3-Panel Sequences</label>
+                <span class="font-mono text-xs text-muted">$750 / seq</span>
+              </div>
+              <input id="calc-seq" type="number" min="0" max="200" value="0"
+                     oninput="recalculateEstimate()"
+                     class="w-full px-3 py-2 bg-plate border border-hairline font-mono text-sm text-ink focus:outline-none focus:border-ink" />
+            </div>
+
+            <div class="bg-canvas border border-hairline p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="calc-assets" class="text-xs font-medium text-ink">Standalone Characters / Settings</label>
+                <span class="font-mono text-xs text-muted">$170 / asset</span>
+              </div>
+              <input id="calc-assets" type="number" min="0" max="250" value="0"
+                     oninput="recalculateEstimate()"
+                     class="w-full px-3 py-2 bg-plate border border-hairline font-mono text-sm text-ink focus:outline-none focus:border-ink" />
+            </div>
+
+            <div class="bg-canvas border border-hairline p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="calc-pictograms" class="text-xs font-medium text-ink">Standalone Objects / Pictograms</label>
+                <span class="font-mono text-xs text-muted">$75 / item</span>
+              </div>
+              <input id="calc-pictograms" type="number" min="0" max="400" value="0"
+                     oninput="recalculateEstimate()"
+                     class="w-full px-3 py-2 bg-plate border border-hairline font-mono text-sm text-ink focus:outline-none focus:border-ink" />
+            </div>
+
+            <div class="bg-canvas border border-hairline p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="calc-country" class="text-xs font-medium text-ink">Country Context Adaptations</label>
+                <span class="font-mono text-xs text-muted">$100 / scene</span>
+              </div>
+              <input id="calc-country" type="number" min="0" max="400" value="3"
+                     oninput="recalculateEstimate()"
+                     class="w-full px-3 py-2 bg-plate border border-hairline font-mono text-sm text-ink focus:outline-none focus:border-ink" />
+            </div>
+
+            <div class="bg-canvas border border-hairline p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="calc-layouts" class="text-xs font-medium text-ink">Linguistic / Format Adaptations</label>
+                <span class="font-mono text-xs text-muted">$55 / file</span>
+              </div>
+              <input id="calc-layouts" type="number" min="0" max="400" value="0"
+                     oninput="recalculateEstimate()"
+                     class="w-full px-3 py-2 bg-plate border border-hairline font-mono text-sm text-ink focus:outline-none focus:border-ink" />
+            </div>
+
+            <div class="bg-canvas border border-hairline p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="calc-testing-hrs" class="text-xs font-medium text-ink">Post-Field-Testing Hours</label>
+                <span class="font-mono text-xs text-muted">$55 / hr</span>
+              </div>
+              <input id="calc-testing-hrs" type="number" min="0" max="400" value="0"
+                     oninput="recalculateEstimate()"
+                     class="w-full px-3 py-2 bg-plate border border-hairline font-mono text-sm text-ink focus:outline-none focus:border-ink" />
+            </div>
+
+            <div class="bg-canvas border border-hairline p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="calc-style-sheets" class="text-xs font-medium text-ink">Visual Style / Character Sheets</label>
+                <span class="font-mono text-xs text-muted">$400 / sheet</span>
+              </div>
+              <input id="calc-style-sheets" type="number" min="0" max="50" value="0"
+                     oninput="recalculateEstimate()"
+                     class="w-full px-3 py-2 bg-plate border border-hairline font-mono text-sm text-ink focus:outline-none focus:border-ink" />
+            </div>
+
+          </div>
+
+          <!-- Itemized Estimate Output -->
+          <div class="lg:col-span-4 bg-canvas border border-ink p-6 space-y-4">
+            <div class="border-b border-hairline pb-4">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Itemized Estimate Total</div>
+              <div id="calc-grand-total" class="font-ojuju font-bold text-4xl text-ink mt-1">$8,100</div>
+              <div class="font-mono text-[11px] text-muted mt-1">USD &bull; 0% VAT &bull; 2 Revision Rounds &amp; Editable Files Included</div>
+            </div>
+            <div id="calc-breakdown" class="space-y-2 font-mono text-xs text-ink"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-hairline bg-canvas">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-muted">
+      <div>
+        <span style="font-family: 'Jaro', sans-serif;" class="font-jaro font-normal text-lg text-ink">Musonda Kabwe</span>
+        <span> &mdash; Clearly African &bull; International Cocoa Initiative Call for Tenders (Dec 2026)</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="https://illustrations.musondakabwe.com/about.html" target="_blank" rel="noopener noreferrer"
+           class="text-ink underline underline-offset-4 hover:text-secondary safe-wrap">
+          illustrations.musondakabwe.com
+        </a>
+        <span>&bull;</span>
+        <a href="mailto:hr@cocoainitiative.org" class="text-ink underline underline-offset-4 hover:text-secondary safe-wrap">
+          hr@cocoainitiative.org
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Format-aware carousel configurations for Meals from the Motherland (9 uploaded JPGs)
+     * and University of Edinburgh Everyday field research manual (4 plates).
+     */
+    const carousels = {
+      meals: {
+        total: 9,
+        current: 1,
+        autoPlay: true,
+        pausedByHover: false,
+        intervalMs: 4500,
+        timerId: null,
+        captions: {
+          1: '108 .jpg — Woman carrying a wrapped bundle balanced on her head against a hatched sage-green backdrop.',
+          2: '110.jpg — Two cooks preparing a communal meal, pouring ingredients from a patterned enamel bowl into a large cooking pot while stirring.',
+          3: '122.jpg — Figure in yellow patterned attire pounding staple food with a long wooden pestle.',
+          4: '129.jpg — Community gathering around a long buffet table serving shared dishes in patterned traditional attire.',
+          5: '130.jpg — Two women in patterned wraps tending to rows of simmering cooking pots.',
+          6: '131.jpg — Group of four women in patterned wrappers stirring a large communal pot outdoors.',
+          7: '326.jpg — Ink line-art scene of a smiling man holding a stacked bag of street-side baked goods near a street sign.',
+          8: '327.jpg — Ink line-art portrait of a vendor in headwrap and apron behind bowls and woven baskets of fresh produce.',
+          9: '330.jpg — Ink line-art full-length study of a young man carrying two woven harvest buckets.',
+        },
+      },
+      edinburgh: {
+        total: 4,
+        current: 1,
+        autoPlay: false,
+        pausedByHover: false,
+        intervalMs: 4500,
+        timerId: null,
+        captions: {
+          1: 'Plate 01: Mapping — Community participatory mapping and household energy dialogue in Arusha, Tanzania.',
+          2: 'Plate 02: Solar & Stove — Step-by-step off-grid solar panel, battery pack, and clean cookstove demonstration.',
+          3: 'Plate 03: Field Walk — Transect walk and field observation with local farmers.',
+          4: 'Plate 04: Co-Design — Community co-design workshop reviewing illustrated feedback cards.',
+        },
+      },
+    };
+
+    /**
+     * Handle successful load of an <img> inside Meals from the Motherland:
+     * hide fallback frame, show image, and adapt stage aspect-ratio if active.
+     */
+    function handleMealsImgLoad(imgEl, slideNum) {
+      imgEl.classList.remove('hidden');
+      const fallback = document.getElementById(`meals-fallback-${slideNum}`);
+      if (fallback) fallback.classList.add('hidden');
+      if (carousels.meals.current === slideNum) {
+        adaptStageToDimensions('meals', imgEl.naturalWidth, imgEl.naturalHeight);
+      }
+    }
+
+    /**
+     * Handle missing relative .jpg file in standalone preview environments:
+     * hide broken image icon and show clean gallery placeholder frame.
+     */
+    function handleMealsImgError(imgEl, slideNum) {
+      imgEl.classList.add('hidden');
+      const fallback = document.getElementById(`meals-fallback-${slideNum}`);
+      if (fallback) fallback.classList.remove('hidden');
+      if (carousels.meals.current === slideNum) {
+        const stage = document.getElementById('meals-stage');
+        const dims = document.getElementById('meals-dims');
+        if (stage) {
+          stage.style.aspectRatio = 'auto';
+          stage.style.maxWidth = '100%';
+        }
+        if (dims) dims.textContent = 'Awaiting Local JPG';
+      }
+    }
+
+    /**
+     * Dynamically set stage aspect-ratio to match active artwork without cropping.
+     */
+    function adaptStageToDimensions(key, w, h) {
+      const stage = document.getElementById(`${key}-stage`);
+      const dimsLabel = document.getElementById(`${key}-dims`);
+      if (!stage) return;
+
+      if (w > 0 && h > 0) {
+        stage.style.aspectRatio = `${w} / ${h}`;
+        stage.style.maxWidth = w < h ? '440px' : '100%';
+        if (dimsLabel) {
+          dimsLabel.textContent = `Aspect ${w}:${h}`;
+        }
+      } else {
+        stage.style.aspectRatio = 'auto';
+        stage.style.maxWidth = '100%';
+      }
+    }
+
+    /**
+     * Switch active slide for a carousel and adapt stage dimensions.
+     */
+    function goToCarouselSlide(key, slideNumber, stopAuto) {
+      const cfg = carousels[key];
+      if (!cfg) return;
+
+      if (stopAuto && cfg.autoPlay) {
+        cfg.autoPlay = false;
+        syncAutoButton(key);
+        clearInterval(cfg.timerId);
+        cfg.timerId = null;
+      }
+
+      const index = ((slideNumber - 1 + cfg.total) % cfg.total) + 1;
+      cfg.current = index;
+
+      const slides = document.querySelectorAll(`.${key}-slide`);
+      const btns = document.querySelectorAll(`.${key}-slide-btn`);
+      const counter = document.getElementById(`${key}-counter`);
+      const caption = document.getElementById(`${key}-caption`);
+
+      let activeContainer = null;
+
+      slides.forEach((slide) => {
+        if (slide.id === `${key}-slide-${index}`) {
+          slide.classList.remove('hidden');
+          activeContainer = slide;
+        } else {
+          slide.classList.add('hidden');
+        }
+      });
+
+      btns.forEach((btn) => {
+        const btnNum = parseInt(btn.dataset[`${key}Btn`], 10);
+        if (btnNum === index) {
+          btn.classList.add('bg-ink', 'text-canvas', 'border-ink');
+          btn.classList.remove('bg-canvas', 'text-secondary', 'border-hairline');
+        } else {
+          btn.classList.remove('bg-ink', 'text-canvas', 'border-ink');
+          btn.classList.add('bg-canvas', 'text-secondary', 'border-hairline');
+        }
+      });
+
+      if (counter) {
+        counter.textContent = `${String(index).padStart(2, '0')} / ${String(cfg.total).padStart(2, '0')}`;
+      }
+      if (caption && cfg.captions[index]) {
+        caption.textContent = cfg.captions[index];
+      }
+
+      if (activeContainer) {
+        if (key === 'meals') {
+          const img = activeContainer.querySelector('img');
+          if (img && !img.classList.contains('hidden') && img.naturalWidth > 0) {
+            adaptStageToDimensions('meals', img.naturalWidth, img.naturalHeight);
+          } else {
+            const stage = document.getElementById('meals-stage');
+            const dims = document.getElementById('meals-dims');
+            if (stage) {
+              stage.style.aspectRatio = 'auto';
+              stage.style.maxWidth = '100%';
+            }
+            if (dims) dims.textContent = 'Awaiting Local JPG';
+          }
+        } else if (activeContainer.tagName === 'SVG') {
+          const w = parseFloat(activeContainer.getAttribute('data-nat-w')) || 920;
+          const h = parseFloat(activeContainer.getAttribute('data-nat-h')) || 440;
+          adaptStageToDimensions(key, w, h);
+        }
+      }
+    }
+
+    function stepCarousel(key, delta, stopAuto) {
+      const cfg = carousels[key];
+      if (!cfg) return;
+      goToCarouselSlide(key, cfg.current + delta, stopAuto);
+    }
+
+    function syncAutoButton(key) {
+      const cfg = carousels[key];
+      const btn = document.getElementById(`${key}-auto-btn`);
+      if (!cfg || !btn) return;
+      if (cfg.autoPlay) {
+        btn.textContent = 'Auto-Cycle: On';
+        btn.classList.add('bg-ink', 'text-canvas', 'border-ink');
+        btn.classList.remove('bg-canvas', 'text-secondary', 'border-hairline');
+      } else {
+        btn.textContent = 'Auto-Cycle: Off';
+        btn.classList.remove('bg-ink', 'text-canvas', 'border-ink');
+        btn.classList.add('bg-canvas', 'text-secondary', 'border-hairline');
+      }
+    }
+
+    function startCarouselTimer(key) {
+      const cfg = carousels[key];
+      if (!cfg) return;
+      clearInterval(cfg.timerId);
+      cfg.timerId = setInterval(() => {
+        if (cfg.autoPlay && !cfg.pausedByHover) {
+          stepCarousel(key, 1, false);
+        }
+      }, cfg.intervalMs);
+    }
+
+    function toggleCarouselAuto(key) {
+      const cfg = carousels[key];
+      if (!cfg) return;
+      cfg.autoPlay = !cfg.autoPlay;
+      syncAutoButton(key);
+      if (cfg.autoPlay) {
+        startCarouselTimer(key);
+      } else {
+        clearInterval(cfg.timerId);
+        cfg.timerId = null;
+      }
+    }
+
+    function pauseCarouselAuto(key) {
+      if (carousels[key]) carousels[key].pausedByHover = true;
+    }
+
+    function resumeCarouselAuto(key) {
+      if (carousels[key]) carousels[key].pausedByHover = false;
+    }
+
+    /**
+     * Load local JPG files selected via file picker or drag-and-drop,
+     * matching by filename ("108 .jpg", "110.jpg", etc.) via URL.createObjectURL().
+     */
+    function applyLocalImageFiles(fileList, key) {
+      if (!fileList || fileList.length === 0) return;
+      const files = Array.from(fileList).filter(
+        (f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp)$/i.test(f.name)
+      );
+      if (files.length === 0) {
+        showToast('Please select image files (.jpg, .png, .webp)');
+        return;
+      }
+
+      const slideContainers = Array.from(document.querySelectorAll(`.${key}-slide`));
+      const assignedIndices = new Set();
+      let matchedCount = 0;
+
+      // Pass 1: exact or normalized filename match
+      files.forEach((file) => {
+        const cleanIncoming = file.name.toLowerCase().replace(/\s+/g, '');
+        const matchIdx = slideContainers.findIndex((container, idx) => {
+          if (assignedIndices.has(idx)) return false;
+          const expected = (container.getAttribute('data-filename') || '').toLowerCase().replace(/\s+/g, '');
+          return expected && (cleanIncoming === expected || cleanIncoming.includes(expected));
+        });
+
+        if (matchIdx !== -1) {
+          assignedIndices.add(matchIdx);
+          const slideNum = matchIdx + 1;
+          const img = slideContainers[matchIdx].querySelector('img');
+          if (img) {
+            img.src = URL.createObjectURL(file);
+            matchedCount += 1;
+          }
+        }
+      });
+
+      // Pass 2: assign any remaining files sequentially to unmatched slides
+      files.forEach((file) => {
+        const cleanIncoming = file.name.toLowerCase().replace(/\s+/g, '');
+        const alreadyMatched = slideContainers.some((container, idx) => {
+          const expected = (container.getAttribute('data-filename') || '').toLowerCase().replace(/\s+/g, '');
+          return assignedIndices.has(idx) && expected && (cleanIncoming === expected || cleanIncoming.includes(expected));
+        });
+        if (alreadyMatched) return;
+
+        const nextFreeIdx = slideContainers.findIndex((_, idx) => !assignedIndices.has(idx));
+        if (nextFreeIdx !== -1) {
+          assignedIndices.add(nextFreeIdx);
+          const img = slideContainers[nextFreeIdx].querySelector('img');
+          if (img) {
+            img.src = URL.createObjectURL(file);
+            matchedCount += 1;
+          }
+        }
+      });
+
+      showToast(`Loaded ${matchedCount} local image${matchedCount === 1 ? '' : 's'}`);
+    }
+
+    function handleLocalImagesSelected(event, key) {
+      applyLocalImageFiles(event.target.files, key);
+    }
+
+    function handleStageDragOver(event) {
+      event.preventDefault();
+      event.currentTarget.classList.add('border-ink');
+    }
+
+    function handleStageDragLeave(event) {
+      if (!event.currentTarget.contains(event.relatedTarget)) {
+        event.currentTarget.classList.remove('border-ink');
+      }
+    }
+
+    function handleStageDrop(event, key) {
+      event.preventDefault();
+      event.currentTarget.classList.remove('border-ink');
+      applyLocalImageFiles(event.dataTransfer?.files, key);
+    }
+
+    /**
+     * Toast message helper
+     */
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const textEl = document.getElementById('toast-text');
+      if (!toast || !textEl) return;
+
+      textEl.textContent = message;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-16', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2600);
+    }
+
+    /**
+     * Copy text using execCommand for iframe compatibility
+     */
+    function copyString(value, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = value;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Copied to clipboard');
+      } catch (err) {
+        showToast('Unable to copy automatically');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyCoverNote() {
+      const el = document.getElementById('cover-email-body');
+      const text = el ? el.innerText.trim() : '';
+      copyString(text, 'Email cover note copied');
+    }
+
+    /**
+     * Print Full Tender, Technical Proposal Only, or Financial Proposal Only
+     */
+    function printDossier(mode) {
+      document.body.classList.remove('print-technical-only', 'print-financial-only');
+      if (mode === 'technical') {
+        document.body.classList.add('print-technical-only');
+      } else if (mode === 'financial') {
+        document.body.classList.add('print-financial-only');
+      }
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('print-technical-only', 'print-financial-only');
+      }, 300);
+    }
+
+    /**
+     * Interactive Assignment Cost Estimator
+     */
+    function recalculateEstimate() {
+      const scenes = Math.max(0, parseInt(document.getElementById('calc-scenes').value, 10) || 0);
+      const seq = Math.max(0, parseInt(document.getElementById('calc-seq').value, 10) || 0);
+      const assets = Math.max(0, parseInt(document.getElementById('calc-assets').value, 10) || 0);
+      const pictograms = Math.max(0, parseInt(document.getElementById('calc-pictograms').value, 10) || 0);
+      const country = Math.max(0, parseInt(document.getElementById('calc-country').value, 10) || 0);
+      const layouts = Math.max(0, parseInt(document.getElementById('calc-layouts').value, 10) || 0);
+      const testingHrs = Math.max(0, parseInt(document.getElementById('calc-testing-hrs').value, 10) || 0);
+      const styleSheets = Math.max(0, parseInt(document.getElementById('calc-style-sheets').value, 10) || 0);
+
+      const isVolume = scenes >= 25;
+      const sceneRate = isVolume ? 260 : 310;
+      const rateLabel = document.getElementById('calc-scene-unit-label');
+      if (rateLabel) {
+        rateLabel.textContent = isVolume ? '$260 ea (25+ rate)' : '$310 ea (<25 rate)';
+      }
+
+      const lines = [
+        { label: `Narrative Scenes (${scenes} × $${sceneRate})`, amount: scenes * sceneRate },
+        { label: `3-Panel Sequences (${seq} × $750)`, amount: seq * 750 },
+        { label: `Characters / Settings (${assets} × $170)`, amount: assets * 170 },
+        { label: `Objects / Pictograms (${pictograms} × $75)`, amount: pictograms * 75 },
+        { label: `Country Adaptations (${country} × $100)`, amount: country * 100 },
+        { label: `Format Adaptations (${layouts} × $55)`, amount: layouts * 55 },
+        { label: `Testing Revisions (${testingHrs} hr × $55)`, amount: testingHrs * 55 },
+        { label: `Style / Character Sheets (${styleSheets} × $400)`, amount: styleSheets * 400 },
+      ];
+
+      const total = lines.reduce((sum, item) => sum + item.amount, 0);
+      document.getElementById('calc-grand-total').textContent = `$${total.toLocaleString('en-US')}`;
+
+      const breakdownEl = document.getElementById('calc-breakdown');
+      const activeLines = lines.filter((item) => item.amount > 0);
+      if (activeLines.length === 0) {
+        breakdownEl.innerHTML = '<div class="text-muted">Enter quantities to calculate an itemized estimate.</div>';
+      } else {
+        breakdownEl.innerHTML = activeLines
+          .map(
+            (item) =>
+              `<div class="flex justify-between gap-2"><span class="text-secondary">${item.label}</span><span class="text-ink font-medium">$${item.amount.toLocaleString('en-US')}</span></div>`
+          )
+          .join('');
+      }
+    }
+
+    function applyEstimatorPreset(preset) {
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+
+      if (preset === 'flipbook30') {
+        setVal('calc-scenes', 30);
+        setVal('calc-seq', 0);
+        setVal('calc-assets', 0);
+        setVal('calc-pictograms', 0);
+        setVal('calc-country', 3);
+        setVal('calc-layouts', 0);
+        setVal('calc-testing-hrs', 0);
+        setVal('calc-style-sheets', 0);
+        showToast('Applied Feb 2027 Flipbook Batch preset (30 scenes + 3 adaptations)');
+      } else if (preset === 'module10') {
+        setVal('calc-scenes', 10);
+        setVal('calc-seq', 0);
+        setVal('calc-assets', 0);
+        setVal('calc-pictograms', 6);
+        setVal('calc-country', 0);
+        setVal('calc-layouts', 0);
+        setVal('calc-testing-hrs', 0);
+        setVal('calc-style-sheets', 0);
+        showToast('Applied Single Thematic Module preset (10 scenes + 6 pictograms)');
+      } else {
+        setVal('calc-scenes', 0);
+        setVal('calc-seq', 0);
+        setVal('calc-assets', 0);
+        setVal('calc-pictograms', 0);
+        setVal('calc-country', 0);
+        setVal('calc-layouts', 0);
+        setVal('calc-testing-hrs', 0);
+        setVal('calc-style-sheets', 0);
+        showToast('Estimator reset');
+      }
+      recalculateEstimate();
+    }
+
+    /**
+     * Highlight active underline navigation link on scroll
+     */
+    function updateActiveNavOnScroll() {
+      const sections = ['section-overview', 'section-work', 'section-technical', 'section-financial'];
+      const links = document.querySelectorAll('.nav-link');
+      let currentId = 'section-overview';
+
+      sections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 180) {
+            currentId = id;
+          }
+        }
+      });
+
+      links.forEach((link) => {
+        if (link.dataset.navLink === currentId) {
+          link.classList.add('text-ink', 'font-medium', 'border-ink');
+          link.classList.remove('text-secondary', 'border-transparent');
+        } else {
+          link.classList.remove('text-ink', 'font-medium', 'border-ink');
+          link.classList.add('text-secondary', 'border-transparent');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveNavOnScroll, { passive: true });
+
+    window.onload = function () {
+      recalculateEstimate();
+      goToCarouselSlide('meals', 1, false);
+      goToCarouselSlide('edinburgh', 1, false);
+      startCarouselTimer('meals');
+      updateActiveNavOnScroll();
+    };
+  </script>
+</body>
+</html>
