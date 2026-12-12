@@ -357,7 +357,7 @@
                     class="px-3 py-1.5 bg-ink text-canvas border border-ink cursor-pointer transition-colors">
               Auto-Cycle: On
             </button>
-            <span id="meals-counter" class="px-2 py-1 text-ink font-medium">01 / 09</span>
+            <span id="meals-counter" class="px-2 py-1 text-ink font-medium">01 / 08</span>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
@@ -371,40 +371,38 @@
           </div>
         </div>
 
-        <!-- Numbered Selector Buttons (01 - 09) -->
+        <!-- Numbered Selector Buttons (01 - 08) -->
         <div role="tablist" aria-label="Meals from the Motherland Plates" class="flex flex-wrap items-center gap-1.5 no-print">
           <button type="button" data-meals-btn="1" onclick="goToCarouselSlide('meals', 1, true)"
-                  class="meals-slide-btn px-2.5 py-1 bg-ink text-canvas border border-ink font-mono text-xs cursor-pointer">01</button>
+                  class="meals-slide-btn px-2.5 py-1 bg-ink text-canvas border-ink font-mono text-xs cursor-pointer">01</button>
           <button type="button" data-meals-btn="2" onclick="goToCarouselSlide('meals', 2, true)"
-                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">02</button>
+                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">02</button>
           <button type="button" data-meals-btn="3" onclick="goToCarouselSlide('meals', 3, true)"
-                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">03</button>
+                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">03</button>
           <button type="button" data-meals-btn="4" onclick="goToCarouselSlide('meals', 4, true)"
-                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">04</button>
+                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">04</button>
           <button type="button" data-meals-btn="5" onclick="goToCarouselSlide('meals', 5, true)"
-                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">05</button>
+                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">05</button>
           <button type="button" data-meals-btn="6" onclick="goToCarouselSlide('meals', 6, true)"
-                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">06</button>
+                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">06</button>
           <button type="button" data-meals-btn="7" onclick="goToCarouselSlide('meals', 7, true)"
-                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">07</button>
+                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">07</button>
           <button type="button" data-meals-btn="8" onclick="goToCarouselSlide('meals', 8, true)"
-                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">08</button>
-          <button type="button" data-meals-btn="9" onclick="goToCarouselSlide('meals', 9, true)"
-                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">09</button>
+                  class="meals-slide-btn px-2.5 py-1 bg-canvas text-secondary border-hairline hover:border-ink hover:text-ink font-mono text-xs cursor-pointer">08</button>
         </div>
 
-        <!-- Format-Adaptive Stage Using Direct <img> Elements for the 9 Uploaded Filenames -->
+        <!-- Format-Adaptive Stage Using Direct <img> Elements for the 8 Supplied Filenames -->
         <div id="meals-stage" class="adaptive-stage bg-canvas border border-hairline p-2 sm:p-3">
 
           <!-- Slide 01: 108 .jpg -->
           <div id="meals-slide-1" data-filename="108 .jpg" class="meals-slide w-full">
-            <img src="108 .jpg"
+            <img src="images/108 .jpg"
                  alt="108 .jpg — Woman carrying a wrapped bundle balanced on her head against a hatched sage-green backdrop."
                  onload="handleMealsImgLoad(this, 1)"
                  onerror="handleMealsImgError(this, 1)"
                  class="adaptive-media" />
             <div id="meals-fallback-1" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
-              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 01 / 09 &bull; Uploaded Asset</div>
+              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 01 / 08 &bull; Uploaded Asset</div>
               <div class="font-mono text-lg font-medium text-ink">108 .jpg</div>
               <p class="font-sans text-sm text-secondary max-w-md mx-auto">
                 Woman carrying a wrapped bundle balanced on her head against a hatched sage-green backdrop.
@@ -417,16 +415,16 @@
 
           <!-- Slide 02: 110.jpg -->
           <div id="meals-slide-2" data-filename="110.jpg" class="meals-slide hidden w-full">
-            <img src="110.jpg"
-                 alt="110.jpg — Two cooks preparing a communal meal, pouring ingredients from a patterned enamel bowl into a large cooking pot while stirring."
+            <img src="images/110.jpg"
+                 alt="110.jpg — Two cooks prepare a communal meal, pouring ingredients from a patterned enamel bowl into a large cooking pot while stirring."
                  onload="handleMealsImgLoad(this, 2)"
                  onerror="handleMealsImgError(this, 2)"
                  class="adaptive-media" />
             <div id="meals-fallback-2" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
-              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 02 / 09 &bull; Uploaded Asset</div>
+              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 02 / 08 &bull; Uploaded Asset</div>
               <div class="font-mono text-lg font-medium text-ink">110.jpg</div>
               <p class="font-sans text-sm text-secondary max-w-md mx-auto">
-                Two cooks preparing a communal meal, pouring ingredients from a patterned enamel bowl into a large cooking pot while stirring.
+                Two cooks prepare a communal meal, pouring ingredients from a patterned enamel bowl into a large cooking pot while stirring.
               </p>
               <p class="font-mono text-xs text-muted pt-2">
                 Click &ldquo;Load Local JPGs&rdquo; above or drag &amp; drop local JPG files onto this frame to display the high-resolution image.
@@ -434,34 +432,15 @@
             </div>
           </div>
 
-          <!-- Slide 03: 122.jpg -->
-          <div id="meals-slide-3" data-filename="122.jpg" class="meals-slide hidden w-full">
-            <img src="122.jpg"
-                 alt="122.jpg — Figure in yellow patterned attire pounding staple food with a long wooden pestle."
+          <!-- Slide 03: 129.jpg -->
+          <div id="meals-slide-3" data-filename="129.jpg" class="meals-slide hidden w-full">
+            <img src="images/129.jpg"
+                 alt="129.jpg — Community gathering around a long buffet table serving shared dishes in patterned traditional attire."
                  onload="handleMealsImgLoad(this, 3)"
                  onerror="handleMealsImgError(this, 3)"
                  class="adaptive-media" />
             <div id="meals-fallback-3" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
-              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 03 / 09 &bull; Uploaded Asset</div>
-              <div class="font-mono text-lg font-medium text-ink">122.jpg</div>
-              <p class="font-sans text-sm text-secondary max-w-md mx-auto">
-                Figure in yellow patterned attire pounding staple food with a long wooden pestle.
-              </p>
-              <p class="font-mono text-xs text-muted pt-2">
-                Click &ldquo;Load Local JPGs&rdquo; above or drag &amp; drop local JPG files onto this frame to display the high-resolution image.
-              </p>
-            </div>
-          </div>
-
-          <!-- Slide 04: 129.jpg -->
-          <div id="meals-slide-4" data-filename="129.jpg" class="meals-slide hidden w-full">
-            <img src="129.jpg"
-                 alt="129.jpg — Community gathering around a long buffet table serving shared dishes in patterned traditional attire."
-                 onload="handleMealsImgLoad(this, 4)"
-                 onerror="handleMealsImgError(this, 4)"
-                 class="adaptive-media" />
-            <div id="meals-fallback-4" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
-              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 04 / 09 &bull; Uploaded Asset</div>
+              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 03 / 08 &bull; Uploaded Asset</div>
               <div class="font-mono text-lg font-medium text-ink">129.jpg</div>
               <p class="font-sans text-sm text-secondary max-w-md mx-auto">
                 Community gathering around a long buffet table serving shared dishes in patterned traditional attire.
@@ -472,15 +451,15 @@
             </div>
           </div>
 
-          <!-- Slide 05: 130.jpg -->
-          <div id="meals-slide-5" data-filename="130.jpg" class="meals-slide hidden w-full">
-            <img src="130.jpg"
+          <!-- Slide 04: 130.jpg -->
+          <div id="meals-slide-4" data-filename="130.jpg" class="meals-slide hidden w-full">
+            <img src="images/130.jpg"
                  alt="130.jpg — Two women in patterned wraps tending to rows of simmering cooking pots."
-                 onload="handleMealsImgLoad(this, 5)"
-                 onerror="handleMealsImgError(this, 5)"
+                 onload="handleMealsImgLoad(this, 4)"
+                 onerror="handleMealsImgError(this, 4)"
                  class="adaptive-media" />
-            <div id="meals-fallback-5" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
-              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 05 / 09 &bull; Uploaded Asset</div>
+            <div id="meals-fallback-4" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
+              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 04 / 08 &bull; Uploaded Asset</div>
               <div class="font-mono text-lg font-medium text-ink">130.jpg</div>
               <p class="font-sans text-sm text-secondary max-w-md mx-auto">
                 Two women in patterned wraps tending to rows of simmering cooking pots.
@@ -491,15 +470,15 @@
             </div>
           </div>
 
-          <!-- Slide 06: 131.jpg -->
-          <div id="meals-slide-6" data-filename="131.jpg" class="meals-slide hidden w-full">
-            <img src="131.jpg"
+          <!-- Slide 05: 131.jpg -->
+          <div id="meals-slide-5" data-filename="131.jpg" class="meals-slide hidden w-full">
+            <img src="images/131.jpg"
                  alt="131.jpg — Group of four women in patterned wrappers stirring a large communal pot outdoors."
-                 onload="handleMealsImgLoad(this, 6)"
-                 onerror="handleMealsImgError(this, 6)"
+                 onload="handleMealsImgLoad(this, 5)"
+                 onerror="handleMealsImgError(this, 5)"
                  class="adaptive-media" />
-            <div id="meals-fallback-6" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
-              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 06 / 09 &bull; Uploaded Asset</div>
+            <div id="meals-fallback-5" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
+              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 05 / 08 &bull; Uploaded Asset</div>
               <div class="font-mono text-lg font-medium text-ink">131.jpg</div>
               <p class="font-sans text-sm text-secondary max-w-md mx-auto">
                 Group of four women in patterned wrappers stirring a large communal pot outdoors.
@@ -510,15 +489,15 @@
             </div>
           </div>
 
-          <!-- Slide 07: 326.jpg -->
-          <div id="meals-slide-7" data-filename="326.jpg" class="meals-slide hidden w-full">
-            <img src="326.jpg"
+          <!-- Slide 06: 326.jpg -->
+          <div id="meals-slide-6" data-filename="326.jpg" class="meals-slide hidden w-full">
+            <img src="images/326.jpg"
                  alt="326.jpg — Ink line-art scene of a smiling man holding a stacked bag of street-side baked goods near a street sign."
-                 onload="handleMealsImgLoad(this, 7)"
-                 onerror="handleMealsImgError(this, 7)"
+                 onload="handleMealsImgLoad(this, 6)"
+                 onerror="handleMealsImgError(this, 6)"
                  class="adaptive-media" />
-            <div id="meals-fallback-7" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
-              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 07 / 09 &bull; Uploaded Asset</div>
+            <div id="meals-fallback-6" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
+              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 06 / 08 &bull; Uploaded Asset</div>
               <div class="font-mono text-lg font-medium text-ink">326.jpg</div>
               <p class="font-sans text-sm text-secondary max-w-md mx-auto">
                 Ink line-art scene of a smiling man holding a stacked bag of street-side baked goods near a street sign.
@@ -529,15 +508,15 @@
             </div>
           </div>
 
-          <!-- Slide 08: 327.jpg -->
-          <div id="meals-slide-8" data-filename="327.jpg" class="meals-slide hidden w-full">
-            <img src="327.jpg"
+          <!-- Slide 07: 327.jpg -->
+          <div id="meals-slide-7" data-filename="327.jpg" class="meals-slide hidden w-full">
+            <img src="images/327.jpg"
                  alt="327.jpg — Ink line-art portrait of a vendor in headwrap and apron behind bowls and woven baskets of fresh produce."
-                 onload="handleMealsImgLoad(this, 8)"
-                 onerror="handleMealsImgError(this, 8)"
+                 onload="handleMealsImgLoad(this, 7)"
+                 onerror="handleMealsImgError(this, 7)"
                  class="adaptive-media" />
-            <div id="meals-fallback-8" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
-              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 08 / 09 &bull; Uploaded Asset</div>
+            <div id="meals-fallback-7" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
+              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 07 / 08 &bull; Uploaded Asset</div>
               <div class="font-mono text-lg font-medium text-ink">327.jpg</div>
               <p class="font-sans text-sm text-secondary max-w-md mx-auto">
                 Ink line-art portrait of a vendor in headwrap and apron behind bowls and woven baskets of fresh produce.
@@ -547,16 +526,15 @@
               </p>
             </div>
           </div>
-
-          <!-- Slide 09: 330.jpg -->
-          <div id="meals-slide-9" data-filename="330.jpg" class="meals-slide hidden w-full">
-            <img src="330.jpg"
+          <!-- Slide 08: 330.jpg -->
+          <div id="meals-slide-8" data-filename="330.jpg" class="meals-slide hidden w-full">
+            <img src="images/330.jpg"
                  alt="330.jpg — Ink line-art full-length study of a young man carrying two woven harvest buckets."
-                 onload="handleMealsImgLoad(this, 9)"
-                 onerror="handleMealsImgError(this, 9)"
+                 onload="handleMealsImgLoad(this, 8)"
+                 onerror="handleMealsImgError(this, 8)"
                  class="adaptive-media" />
-            <div id="meals-fallback-9" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
-              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 09 / 09 &bull; Uploaded Asset</div>
+            <div id="meals-fallback-8" class="hidden w-full border border-dashed border-ink bg-plate p-8 sm:p-12 text-center space-y-3">
+              <div class="font-mono text-xs uppercase tracking-widest text-muted">Slide 08 / 08 &bull; Uploaded Asset</div>
               <div class="font-mono text-lg font-medium text-ink">330.jpg</div>
               <p class="font-sans text-sm text-secondary max-w-md mx-auto">
                 Ink line-art full-length study of a young man carrying two woven harvest buckets.
@@ -566,6 +544,7 @@
               </p>
             </div>
           </div>
+
 
         </div>
 
@@ -1313,12 +1292,12 @@
 
   <script>
     /**
-     * Format-aware carousel configurations for Meals from the Motherland (9 uploaded JPGs)
+     * Format-aware carousel configurations for Meals from the Motherland (8 supplied JPGs)
      * and University of Edinburgh Everyday field research manual (4 plates).
      */
     const carousels = {
       meals: {
-        total: 9,
+        total: 8,
         current: 1,
         autoPlay: true,
         pausedByHover: false,
@@ -1326,14 +1305,13 @@
         timerId: null,
         captions: {
           1: '108 .jpg — Woman carrying a wrapped bundle balanced on her head against a hatched sage-green backdrop.',
-          2: '110.jpg — Two cooks preparing a communal meal, pouring ingredients from a patterned enamel bowl into a large cooking pot while stirring.',
-          3: '122.jpg — Figure in yellow patterned attire pounding staple food with a long wooden pestle.',
-          4: '129.jpg — Community gathering around a long buffet table serving shared dishes in patterned traditional attire.',
-          5: '130.jpg — Two women in patterned wraps tending to rows of simmering cooking pots.',
-          6: '131.jpg — Group of four women in patterned wrappers stirring a large communal pot outdoors.',
-          7: '326.jpg — Ink line-art scene of a smiling man holding a stacked bag of street-side baked goods near a street sign.',
-          8: '327.jpg — Ink line-art portrait of a vendor in headwrap and apron behind bowls and woven baskets of fresh produce.',
-          9: '330.jpg — Ink line-art full-length study of a young man carrying two woven harvest buckets.',
+          2: '110.jpg — Two cooks prepare a communal meal, pouring ingredients from a patterned enamel bowl into a large cooking pot while stirring.',
+          3: '129.jpg — Community gathering around a long buffet table serving shared dishes in patterned traditional attire.',
+          4: '130.jpg — Two women in patterned wraps tending to rows of simmering cooking pots.',
+          5: '131.jpg — Group of four women in patterned wrappers stirring a large communal pot outdoors.',
+          6: '326.jpg — Ink line-art scene of a smiling man holding a stacked bag of street-side baked goods near a street sign.',
+          7: '327.jpg — Ink line-art portrait of a vendor in headwrap and apron behind bowls and woven baskets of fresh produce.',
+          8: '330.jpg — Ink line-art full-length study of a young man carrying two woven harvest buckets.',
         },
       },
       edinburgh: {
